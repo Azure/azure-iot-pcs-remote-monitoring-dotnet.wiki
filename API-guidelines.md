@@ -65,6 +65,12 @@ The following parameters are implemented only when there is a use case, otherwis
     * Don't use the TotalCount option to calculate the number of pages, just repeat until there is no "next page" link
     * Due to implementation details and scalability factors, the count might be approximated
 
+**Sampling**
+
+When sampling a list, the backend service does not calculate average values. Sampling is used only to pass through a manageable amount of records, when a UI graph is showing data for long periods like weeks, months, etc.
+
+Consider for example a scenario where a device sends one message per second, and every message contains four values (e.g. temperature, humidity, speed, geolocation). In this scenario the device is sending 3600 messages per hour, with dynamic values. When asking for this device telemetry, requesting a sampling of 1 hour, the API will return the latest value of each hour.
+
 **Timestamp values**
 
 When passing a timestamp, values are always interpreted as UTC values. Future values are allowed.
@@ -79,4 +85,4 @@ The following formats are supported:
 * `yyyy-mm`, e.g. 2017-07, equivalent to 2017-07-01T00:00:00.000Z
 * `yyyy`, e.g. 2017, equivalent to 2017-01-01T00:00:00.000Z
 * `NOW`
-* `NOW-{ISO 8601 duration}`, e.g. NOW-PT5M. For example you can request telemetry using "?from=NOW-PT5M&to=NOW".
+* `NOW-{ISO 8601 duration}`, e.g. NOW-PT5M. For example a client can request telemetry using "?from=NOW-PT5M&to=NOW".

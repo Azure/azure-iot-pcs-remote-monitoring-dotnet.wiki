@@ -55,7 +55,7 @@ Content-Type: application/json; charset=utf-8
 Notes:
 * Available `status` filters: "open", "acknowledged", "closed", "!closed", "!open"
 * The alert returned is the most recent (because of order=desc query option)
-* Request the total count only if you want to customize the marker accordingly
+* A client should request the Total Count only to customize the marker accordingly
 
 ## Step 2: Use the data to color the markers
 
