@@ -5,16 +5,3 @@
 * [Web services API guidelines](API-guidelines)
 * [Infrastructure](Infrastructure)
 * [API use cases](API-use-cases)
-
-**Web services use cases**
-
-[Showing a drop down with the list of available groups](Showing-a-drop-down-with-the-list-of-available-groups)
-[Showing devices on a Map](Showing-devices-on-a-Map)
-[Coloring markers on a Map using alerts data](Coloring-markers-on-a-Map-using-alerts-data)
-[Creating a Line Graph showing device telemetry](Creating-a-Line-Graph-showing-device-telemetry)
-[Showing in a Line Graph vertical markers for all annotations](Showing-in-a-Line-Graph-vertical-markers-for-all-annotations)
-[Showing a table with the list of alerts, from the most recent](Showing-a-table-with-the-list-of-alerts)
-[Showing all the open alerts, starting from the most recent](Showing-all-the-open-alerts)
-[Showing a KPI with the number of open alerts](Showing-a-KPI-with-the-number-of-open-alerts)
-[Showing a Pie Chart based on device properties](Showing-a-Pie-Chart-based-on-device-properties)
-[Customizing the solution](Customizing-the-solution)
