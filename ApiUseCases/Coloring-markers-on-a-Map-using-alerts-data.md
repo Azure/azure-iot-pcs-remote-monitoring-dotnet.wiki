@@ -1,4 +1,4 @@
-See the previous use case to fetch the position, and add the following steps.
+See "[Showing devices on a Map](Showing-devices-on-a-Map)" to see how to put devices on a map, and add the following steps.
 
 ## Step 1: Get the list of alerts
 
