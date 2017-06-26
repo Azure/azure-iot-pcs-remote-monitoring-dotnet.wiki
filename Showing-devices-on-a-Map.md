@@ -1,6 +1,3 @@
-Showing devices on a Map
-========================
-
 * Device list is provided by the IoT Hub Manager API
 * Device data, including (geo)location, is provided by the Device Telemetry API
 
