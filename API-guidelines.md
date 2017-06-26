@@ -1,0 +1,79 @@
+* When sending an object always use JSON and include a header `Content-Type: application/json; charset=utf-8`
+* Collection names in the URL are in plural form, e.g. "devices", "groups"
+* Timestamped lists are sorted by time, ascending or descending, using the `order` query parameter.
+* API calls always return entire objects (bandwidth optimization is not in the current scope).
+* Every object has a `$metadata` property with links, schema and versioning details.
+* When an API returns a list, the list is paginated, with maximum 10000 items per page. The same is applied for nested lists (e.g. multiple devices telemetry).
+* When a list has a "next page", the metadata block contains a link to the following page.
+
+### Creating a resource
+
+Resources can be created in two ways:
+
+1. `POST {endpoint}/{collection name}`
+2. `PUT {endpoint}/{collection name}/{resource ID}`
+
+In the first case, the ID is automatically generated.
+Both requests return the the full object created in the response.
+
+### Updating a resource
+
+Resources can be updated in two ways:
+
+1. `PUT {endpoint}/{collection name}/{resource ID}`
+2. `PATCH {endpoint}/{collection name}/{resource ID}`
+
+Both requests pass the resource ETag to manage optimistic concurrency.
+
+PATCH is not always implemented, we currently use only to start/stop simulations.
+
+### Fetching a resource
+
+`GET {endpoint}/{collection name}/{resource ID}`
+
+The response is the same returned by resource creation and update.
+
+### Fetching a list
+
+Lists can be fetched in two ways.
+The first is the preferred method, when the query parameters fits in the URL.
+The second method is used when the URL would be too long otherwise (which would result in HTTP Error 414).
+
+1. `GET {endpoint}/{collection name}?{query options}`
+2. `POST {endpoint}/{collection name}-query`
+   ```
+   {
+       Query: {
+           query options
+       }
+   }
+   ```
+
+**Common query parameters**
+
+The following parameters are implemented only when there is a use case, otherwise they are ignored.
+
+* `from={time}`: starting point of a time based list
+* `to={time}`: end point of a time based list
+* `sampling={ISO 8601 duration}`: used to reduce the number of items returned in a time based list (e.g. "PT5M" => "return 1 record for each 5 minute period")
+* `limit={count}`: maximum number of items to return
+* `skip={count}`: items to skip from the top, used for pagination
+* `order={asc|desc}`: used for timestamped record lists. "asc" is the default order.
+* `totalcount={Y|N}`: whether to calculate the total number of items
+    * Use this option with caution, because of the extra consumption cost, and the extra latency incurred
+    * Don't use the TotalCount option to calculate the number of pages, just repeat until there is no "next page" link
+    * Due to implementation details and scalability factors, the count might be approximated
+
+When passing a timestamp, values are always interpreted as UTC values. Future values are allowed.
+
+**The following formats are supported:**
+
+* `yyyy-mm-ddThh:mm:ss.mmm`, e.g. 2017-07-19T16:45:48.123, equivalent to 2017-07-19T16:45:48.123Z
+* `yyyy-mm-ddThh:mm:ss`, e.g. 2017-07-19T16:45:48, equivalent to 2017-07-19T16:45:48.000Z
+* `yyyy-mm-ddThh:mm`, e.g. 2017-07-19T16:45, equivalent to 2017-07-19T16:45:00.000Z
+* `yyyy-mm-ddThh`, e.g. 2017-07-19T16, equivalent to 2017-07-19T16:00:00.000Z
+* `yyyy-mm-dd`, e.g. 2017-07-19, equivalent to 2017-07-19T00:00:00.000Z
+* `yyyy-mm`, e.g. 2017-07, equivalent to 2017-07-01T00:00:00.000Z
+* `yyyy`, e.g. 2017, equivalent to 2017-01-01T00:00:00.000Z
+* `NOW`
+* `NOW-{ISO 8601 duration}`, e.g. NOW-PT5M. For example you can request telemetry using "?from=NOW-PT5M&to=NOW".
