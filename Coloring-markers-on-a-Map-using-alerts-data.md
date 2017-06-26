@@ -1,1 +1,60 @@
-.
+See the previous use case to fetch the position, and add the following steps.
+
+## Step 1: Get the list of alerts
+
+Get the list of alerts from the Device Telemetry API.
+
+### Request
+
+Request with GET:
+
+```
+GET {Device Telemetry API}/v1/alerts?from={time}&to={time}&order=desc&limit=1&devices=id1,id2,id3,...&status=!closed
+```
+
+Request with POST:
+
+```
+POST {Device Telemetry API}/v1/alerts-query
+
+{
+    From: {time}
+    To: {time}
+    Order: desc
+    Limit: 1
+    Devices: [ "id 1", "id 2", ..., "id 3" ]
+    Status: !closed
+}
+```
+
+### Response
+
+```
+{
+    Devices: [
+        {
+            deviceid
+            Count: 1
+            Alerts: [
+                {
+                    deviceid, time, description, status, etc.
+                    $metadata
+                },
+                ...
+            ]
+        },
+        ...
+    ],
+    $metadata
+}
+```
+
+Notes:
+* Available `status` filters: "open", "acknowledged", "closed", "!closed", "!open"
+* The alert returned is the most recent (because of order=desc query option)
+* Request the total count only if you want to customize the marker accordingly
+
+## Step 2: Use the data to color the markers
+
+Use the data to color the markers in the map, e.g. Red when status="open", Yellow when status=acknowledged".
+Use the alert data to show a popup on mouse over.
