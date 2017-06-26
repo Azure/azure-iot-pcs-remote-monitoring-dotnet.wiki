@@ -64,9 +64,11 @@ The following parameters are implemented only when there is a use case, otherwis
     * Don't use the TotalCount option to calculate the number of pages, just repeat until there is no "next page" link
     * Due to implementation details and scalability factors, the count might be approximated
 
+**Timestamp values**
+
 When passing a timestamp, values are always interpreted as UTC values. Future values are allowed.
 
-**The following formats are supported:**
+The following formats are supported:
 
 * `yyyy-mm-ddThh:mm:ss.mmm`, e.g. 2017-07-19T16:45:48.123, equivalent to 2017-07-19T16:45:48.123Z
 * `yyyy-mm-ddThh:mm:ss`, e.g. 2017-07-19T16:45:48, equivalent to 2017-07-19T16:45:48.000Z

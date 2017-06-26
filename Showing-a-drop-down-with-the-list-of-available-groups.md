@@ -1,4 +1,5 @@
-The UI gets the list of groups from the UI Configuration API:
+The UI gets the list of groups from the UI Configuration API.
+Each group has an ID, a Name and a Query used to retrieve devices.
 
 ### Request
 
@@ -10,26 +11,21 @@ GET {ConfigUI}/v1/device-groups
 
 ```
 {
-    Count: 3
+    Count: ...
     Items: [
         {
-            id: guid
-            name: US
-            query: ....
-            $metadata: ...
+            id
+            name
+            query
+            $metadata
         },
         {
-            id: guid
-            name: Europe
-            query: ....
-            $metadata: ...
+            id
+            name
+            query
+            $metadata
         },
-        {
-            id: guid
-            name: Asia
-            query: ....
-            $metadata: ...
-        }
+        ...
     ],
     $metadata
 }
