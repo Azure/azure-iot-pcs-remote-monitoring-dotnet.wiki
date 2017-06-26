@@ -4,7 +4,6 @@
 * API calls always return entire objects (bandwidth optimization is not in the current scope).
 * Every object has a `$metadata` property with links, schema and versioning details.
 * When an API returns a list, the list is paginated, with maximum 10000 items per page. The same is applied for nested lists (e.g. multiple devices telemetry).
-* When a list has a "next page", the metadata block contains a link to the following page.
 
 ### Creating a resource
 
@@ -48,6 +47,8 @@ The second method is used when the URL would be too long otherwise (which would 
        }
    }
    ```
+
+When a list is retrieved with GET, and the list has a "next page", the $metadata contains a link to the next page. If the list is retrieved with POST, the UI prepares the query options with the right combination of `limit` and `skip` values.
 
 **Common query parameters**
 
