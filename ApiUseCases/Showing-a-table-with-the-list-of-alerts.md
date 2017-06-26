@@ -1,19 +1,99 @@
-Server-side sorting by time is not supported, so the client gets all the alerts in ascending order, and usese in-client ordering and pagination.
+How to get all the alerts for the past 24 hours, for a given group of devices. It's also possible to get all the alerts, skipping step one and removing the `devices` filter in step 2.
 
-Get the list of alerts from the Device Telemetry API
-`GET {Device Telemetry API}/v1/alerts?from=NOW-PT24H&to=NOW&devices=id1,id2,id3,...`
+## Step 1: Get the list of devices
+
+The user selects a device group, which implicitly define the query to use to fetch the list of devices. See the Config UI API for more information.
+
+### Request
+
+```
+GET {IoT Hub manager}/v1/devices?query={query}
+```
+
+### Response
+
 ```
 Content-Type: application/json; charset=utf-8
 
 {
     Count: ...
-    Alerts: [
+    Items: [
+        { device }, { device }, { device }, ...
+    ]
+    $metadata
+}
+```
+
+Note that the response might change over time, for instance when devices are added or removed, and when device properties change. For instance it possible to create a query like "all devices with firmware 1.2", which would return a different list over time. The UI decides whether to cache and reuse the query result, or whether to repeat the query to refresh the response.
+
+## Step 2: Get the list of alerts for the past 24 hours
+
+### Request
+
+Request with POST:
+
+```
+GET {Device Telemetry API}/v1/alerts?from=NOW-PT24H&to=NOW&order=desc&devices=id1,id2,id3,...
+```
+
+Request with POST:
+
+```
+POST {Device Telemetry API}/v1/alerts-query
+Content-Type: application/json; charset=utf-8
+
+{
+    From: {NOW-PT24H}
+    To: {NOW}
+    Order: desc
+    Devices: [ "id1", "id2", "id3", ..., "id 1000" ]
+}
+```
+
+### Response
+
+```
+Content-Type: application/json; charset=utf-8
+
+{
+    Devices: [
         {
             deviceid
-            time
-            description
-            status (open, acknowledged, closed)
-            $metadata
+            Count: ...
+            Alerts: [
+                {
+                    deviceid, time, description, status, etc.
+                    $metadata
+                },
+                {
+                    deviceid, time, description, status, etc.
+                    $metadata
+                },
+                {
+                    deviceid, time, description, status, etc.
+                    $metadata
+                },
+                ...
+            ]
+        },
+        {
+            deviceid
+            Count: ...
+            Alerts: [
+                {
+                    deviceid, time, description, status, etc.
+                    $metadata
+                },
+                {
+                    deviceid, time, description, status, etc.
+                    $metadata
+                },
+                {
+                    deviceid, time, description, status, etc.
+                    $metadata
+                },
+                ...
+            ]
         },
         ...
     ],

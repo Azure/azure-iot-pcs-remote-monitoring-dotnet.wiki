@@ -12,17 +12,9 @@ The two types of data might be stored in different storage services. In particul
 Storage details
 ===============
 
-The storage is organized in logic groups that we call Collections, which contains Tables. Remote Monitoring has two collections and 5 tables:
+The storage is organized in tables, partitioned and indexed differently, depending on the access patterns. Some data like images and deployment artifacts, are hosted in blobs.
 
-1. Configuration
-    1. UI Configuration table
-    2. Device Groups table
-2. Telemetry
-    1. Monitoring Rules table
-    2. Device Telemetry table
-    3. Annotations table
-
-All tables have a partition key used to distribute data into multiple servers, and a primary key used to identify single records. Other indexes are available to support additional access patterns. We assume that partition scanning queries are not supported.
+All tables have a partition key used to distribute data into multiple servers, and a primary key used to identify single records. Other indexes are available to support additional access patterns. Small tables store records in one partition.
 
 ## [Configuration] UI Config table
 
@@ -74,5 +66,5 @@ The storage is accessed directly by the Streaming Service and the Telemetry API.
 
 Annotations can be of multiple types, for example:
 * Device Alert, with acknowledgement status
-* Operational event, e.g. deployment
-* Business event, e.g. product going public
+* Operational event, e.g. "deployed firmware 1.2", "added DPS"
+* Business event, e.g. "product going public"
