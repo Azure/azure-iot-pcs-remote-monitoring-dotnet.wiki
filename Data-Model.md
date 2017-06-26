@@ -1,4 +1,4 @@
-[![Click to open](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/data-model.png)](https://raw.githubusercontent.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/master/docs/data-model.png?token=AAWpQX8Yf2vqkFuIFW035f1RjR7nyUEXks5ZWZa1wA%3D%3D)
+[![Click to open](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/data-model.png)](https://raw.githubusercontent.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/master/docs/data-model.png?token=AAWpQe4wwX3uGbn7uiCWlxfiz7B2cKxVks5ZWqoGwA%3D%3D)
 
 Storage backend
 ===============
