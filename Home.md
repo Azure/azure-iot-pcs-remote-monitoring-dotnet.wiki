@@ -6,5 +6,5 @@ Azure IoT Remote monitoring wiki
   * [Internal services](Internal-services)
 * [Data model](Data-Model)
 * [Web services API guidelines](API-guidelines)
-* [Web services use cases](API-guidelines)
 * [Infrastructure](Infrastructure)
+* [API use cases](API-use-cases)
