@@ -2,6 +2,8 @@
 2. The UI sends the query to IoT Hub Manager to get a list of devices:
     `GET {IoT Hub manager}/v1/devices?query={query}`
     ```
+    Content-Type: application/json; charset=utf-8
+
     {
         Count: 1000,
         Devices: [
@@ -17,6 +19,8 @@
     Request with POST:
     `POST {Device Telemetry API}/v1/records-query`
     ```
+    Content-Type: application/json; charset=utf-8
+
     {
         From: {time}
         To: {time}
@@ -26,6 +30,8 @@
     ```
     Response:
     ```
+    Content-Type: application/json; charset=utf-8
+
     {
         Count: ...,
         Devices: [
@@ -36,6 +42,8 @@
     ```
     Response:
     ```
+    Content-Type: application/json; charset=utf-8
+    
     {
         Devices: [
             {

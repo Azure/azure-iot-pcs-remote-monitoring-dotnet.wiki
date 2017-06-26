@@ -10,6 +10,8 @@ GET {ConfigUI}/v1/device-groups
 ### Response
 
 ```
+Content-Type: application/json; charset=utf-8
+
 {
     Count: ...
     Items: [

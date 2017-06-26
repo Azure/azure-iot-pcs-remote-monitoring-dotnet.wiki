@@ -1,6 +1,8 @@
 1. Get the list of alerts from the Device Telemetry API
     `GET {Device Telemetry API}/v1/alerts?status=!closed&limit=0&totalcount=y`
     ```
+    Content-Type: application/json; charset=utf-8
+    
     {
         Count: 0
         TotalCount: ...

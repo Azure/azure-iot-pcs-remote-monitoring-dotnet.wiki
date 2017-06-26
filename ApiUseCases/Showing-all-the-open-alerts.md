@@ -3,6 +3,8 @@ Server-side sorting by time is not supported, so the client gets all the alerts 
 Get the list of alerts from the Device Telemetry API
 `GET {Device Telemetry API}/v1/alerts?status=!closed`
 ```
+Content-Type: application/json; charset=utf-8
+
 {
     Count: ...
     Alerts: [

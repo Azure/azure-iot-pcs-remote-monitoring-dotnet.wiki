@@ -16,6 +16,7 @@ Request with POST:
 
 ```
 POST {Device Telemetry API}/v1/alerts-query
+Content-Type: application/json; charset=utf-8
 
 {
     From: {time}
@@ -30,6 +31,8 @@ POST {Device Telemetry API}/v1/alerts-query
 ### Response
 
 ```
+Content-Type: application/json; charset=utf-8
+
 {
     Devices: [
         {

@@ -15,13 +15,15 @@ GET {IoT Hub manager}/v1/devices?query={query}
 ### Response
 
 ```
+Content-Type: application/json; charset=utf-8
+
 {
-        Count: ...
-        Items: [
-            { device }, { device }, { device }, ...
-        ]
-        $metadata
-    }
+    Count: ...
+    Items: [
+        { device }, { device }, { device }, ...
+    ]
+    $metadata
+}
 ```
 
 Note that the response might change over time, for instance when devices are added or removed, and when device properties change. For instance it possible to create a query like "all devices with firmware 1.2", which would return a different list over time. The UI decides whether to cache and reuse the query result, or whether to repeat the query to refresh the response.

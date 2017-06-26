@@ -4,6 +4,8 @@ Note: only one simulation can be created, and cannot be modified. See the [simul
 1. Get the list of available device types:
     `GET {Simulation API}/v1/devicetypes`
     ```
+    Content-Type: application/json; charset=utf-8
+
     {
         "Items": [
             {
@@ -27,6 +29,8 @@ Note: only one simulation can be created, and cannot be modified. See the [simul
 4. To customize the PCS user interface
     `PUT {UI Config}/v1/ui-config`
     ```
+    Content-Type: application/json; charset=utf-8
+
     {
         name
         description
@@ -36,6 +40,8 @@ Note: only one simulation can be created, and cannot be modified. See the [simul
 5. Create the simulation
     `POST {Simulation API}/v1/simulations`
     ```
+    Content-Type: application/json; charset=utf-8
+
     {
         "Enabled": true,
         "DeviceTypes": [
@@ -53,5 +59,7 @@ Note: only one simulation can be created, and cannot be modified. See the [simul
     To create a standard simulation instead, use:
     `POST {Simulation API}/v1/simulations?template=default`
     ```
+    Content-Type: application/json; charset=utf-8
+    
     { "Enabled": true }
     ```
