@@ -1,6 +1,3 @@
-Creating a Line Graph showing device telemetry
-==============================================
-
 1. The user selects a group, which provides a query
 2. The UI sends the query to IoT Hub Manager to get a list of devices:
     `GET {IoT Hub manager}/v1/devices?query={query}`
