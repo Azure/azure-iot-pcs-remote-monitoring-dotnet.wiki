@@ -1,5 +1,4 @@
-Showing a Line Graph vertical markers for all annotations (alerts + operational + business events)
-==================================================================================================
+Annotations include all events, e.g. alerts, operational actions, business events.
 
 See the previous use case to fetch the device telemetry, and add the following steps.
 
