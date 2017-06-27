@@ -5,6 +5,8 @@
 ```
 GET {UI Config endpoint}/groups
 Content-Type: application/json; charset=utf-8
+
+response:
 [
     {
     Id: 00001
@@ -26,6 +28,8 @@ Options: aggregate in IoTHubManager
 ```
 GET {IoT Hub manager endpoint}/devices/supportedTelemetryType?query={query}
 Content-Type: application/json; charset=utf-8
+
+response:
 ["Humility"," Temperature"]
 ```
 
