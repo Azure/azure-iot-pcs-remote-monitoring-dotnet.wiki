@@ -20,26 +20,32 @@ Content-Type: application/json; charset=utf-8
 {
     Count: ...
     Items: [
-        { device }, { device }, { device }, ...
+        { device }
+        { device }
+        { device }
+        ...
     ]
-    $metadata
+    "$metadata": {
+        $type: DevicesList;1
+        $uri: {IoT Hub manager endpoint}/devices?query={query}
+    }
 }
 ```
 
 Note that the response might change over time, for instance when devices are added or removed, and when device properties change. For instance it possible to create a query like "all devices with firmware 1.2", which would return a different list over time. The UI decides whether to cache and reuse the query result, or whether to repeat the query to refresh the response.
 
-## Step 2: Get the devices status
+## Step 2: Get the devices location
 
-For a given period, the UI gets the telemetry from the Device Telemetry API. Each telemetry record includes the location, which is just a value like any other. Some devices might not provide a location, in which case they won't appear in the map. The most recent telemetry message is sufficient to locate the device, so the UI asks only for one record per device.
+For a given period, the UI gets the telemetry from the Device Telemetry API. Each telemetry record includes the location, which is just a value like any other. Some devices might not provide a location, in which case they won't appear in the map. The most recent telemetry message is sufficient to locate the device, so the UI asks only for the last record for each device (using `order=desc` and `grouplimit=1`).
 
-The color and size of the marker on the map might depend on the telemetry values. For example, the size of the marker could depend on the temperature value, or the number of people in a building, etc. To set a device color using it's alert status see "[Coloring markers on a Map using alerts data](Coloring-markers-on-a-Map-using-alerts-data)".
+The color and size of the device marker on the map might depend on the telemetry values. For example, the size of the marker could depend on the temperature value, or the number of people in a building, etc. To set a device color using it's alert status instead, see "[Coloring markers on a Map using alerts data](Coloring-markers-on-a-Map-using-alerts-data)".
 
 ### Request
 
 Request with GET:
 
 ```
-GET {Device Telemetry endpoint}/messages?from={time}&to={time}&order=desc&limit=1&devices=id1,id2,id3,...
+GET {Device Telemetry endpoint}/messages?from={time}&to={time}&order=desc&grouplimit=1&devices=id1,id2,id3,...
 ```
 
 Request with POST:
@@ -49,11 +55,11 @@ POST {Device Telemetry endpoint}/messages-query
 Content-Type: application/json; charset=utf-8
 
 {
-    from: {time}
-    to: {time}
-    order: desc
-    limit: 1
-    devices: [ id1, id2, id3, ... ]
+    From: {time}
+    To: {time}
+    Order: desc
+    GroupLimit: 1
+    Devices: [ id1, id2, id3, ... ]
 }
 ```
 
@@ -63,23 +69,28 @@ Content-Type: application/json; charset=utf-8
 Content-Type: application/json; charset=utf-8
 
 {
-    Devices: [
+    Items: [
         {
             deviceid
-            Count: 1
-            Messages: [
-                {
-                    time
-                    value 1
-                    value 2
-                    value N
-                },
-                ...
-            ]
+            time
+            value 1
+            value 2
+            value N
+            $metadata
+        },
+        {
+            deviceid
+            time
+            value 1
+            value 2
+            value N
             $metadata
         },
         ...
     ],
-    $metadata
+    "$metadata": {
+        $type: MessagesList;1
+        $uri: ...
+    }
 }
 ```

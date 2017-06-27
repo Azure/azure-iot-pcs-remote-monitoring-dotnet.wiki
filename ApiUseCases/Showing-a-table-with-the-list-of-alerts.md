@@ -1,4 +1,6 @@
-How to get all the alerts for the past 24 hours, for a given group of devices. It's also possible to get all the alerts, skipping step one and removing the `devices` filter in step 2.
+How to get all the alerts for the past 24 hours, for a given group of devices.
+
+It's also possible to get all the alerts, skipping step one below, and removing the `devices` filter in step two.
 
 ## Step 1: Get the list of devices
 
@@ -18,9 +20,15 @@ Content-Type: application/json; charset=utf-8
 {
     Count: ...
     Items: [
-        { device }, { device }, { device }, ...
+        { device }
+        { device }
+        { device }
+        ...
     ]
-    $metadata
+    "$metadata": {
+        $type: DevicesList;1
+        $uri: {IoT Hub manager endpoint}/devices?query={query}
+    }
 }
 ```
 
@@ -56,47 +64,25 @@ Content-Type: application/json; charset=utf-8
 Content-Type: application/json; charset=utf-8
 
 {
-    Devices: [
+    Count: ...
+    Items: [
         {
-            deviceid
-            Count: ...
-            Alerts: [
-                {
-                    deviceid, time, description, status, etc.
-                    $metadata
-                },
-                {
-                    deviceid, time, description, status, etc.
-                    $metadata
-                },
-                {
-                    deviceid, time, description, status, etc.
-                    $metadata
-                },
-                ...
-            ]
+            deviceid, time, description, status, etc.
+            $metadata
         },
         {
-            deviceid
-            Count: ...
-            Alerts: [
-                {
-                    deviceid, time, description, status, etc.
-                    $metadata
-                },
-                {
-                    deviceid, time, description, status, etc.
-                    $metadata
-                },
-                {
-                    deviceid, time, description, status, etc.
-                    $metadata
-                },
-                ...
-            ]
+            deviceid, time, description, status, etc.
+            $metadata
+        },
+        {
+            deviceid, time, description, status, etc.
+            $metadata
         },
         ...
-    ],
-    $metadata
+    ]
+    "$metadata": {
+        $type: AlertsList;1
+        $uri: ...
+    }
 }
 ```

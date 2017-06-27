@@ -1,15 +1,37 @@
-1. Get the devices from IoT Hub Manager, passing a query based on the property
-    `GET {IoT Hub manager endpoint}/devices?query={query}`
-    ```
-    Content-Type: application/json; charset=utf-8
-    
-    {
-        Count: 1000,
-        Devices: [
-            { device }, { device }, { device }, ...
-        ],
-        $metadata
+# Step 1: Get the list of devices
+
+The user selects a device group, which implicitly defines the query to use to fetch the list of devices. See the Config UI API for more information.
+
+### Request
+
+```
+GET {IoT Hub manager endpoint}/devices?query={query}
+```
+
+### Response
+
+```
+Content-Type: application/json; charset=utf-8
+
+{
+    Count: ...
+    Items: [
+        { device }
+        { device }
+        { device }
+        ...
+    ]
+    "$metadata": {
+        $type: DevicesList;1
+        $uri: {IoT Hub manager endpoint}/devices?query={query}
     }
-    ```
-    Notes: the list is paginated, so the client might have to send multiple requests
-2. Client side, loop through the devices to detect the slices and the size of each slice
+}
+```
+
+Note that the response might change over time, for instance when devices are added or removed, and when device properties change. For instance it possible to create a query like "all devices with firmware 1.2", which would return a different list over time. The UI decides whether to cache and reuse the query result, or whether to repeat the query to refresh the response.
+
+## Step 2: Calculate pie chart data
+
+The pie chart represents data about a specific property, e.g. "firmware version", which might have multiple values.
+
+The UI application loops through the devices, looking for the "firmware version" property, and counts the distinct values (= number of slices) and the the occurrences of each distinct value (= size of each slice).

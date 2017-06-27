@@ -1,5 +1,5 @@
 The UI gets the list of groups from the UI Configuration API.
-Each group has an ID, a Name and a Query used to retrieve devices.
+Each group has an ID, a Name and a Query needed to retrieve devices from IoT Hub Manager.
 
 ### Request
 
@@ -29,6 +29,9 @@ Content-Type: application/json; charset=utf-8
         },
         ...
     ],
-    $metadata
+    "$metadata": {
+        $type: DeviceGroupsList;1
+        $uri: ...
+    }
 }
 ```

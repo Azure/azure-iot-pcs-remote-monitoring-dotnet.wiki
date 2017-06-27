@@ -1,7 +1,7 @@
 
 Note: only one simulation can be created, and cannot be modified. See the [simulation API specs](https://github.com/Azure/device-simulation-dotnet/wiki).
 
-## Step 1: Get the list of devices
+## Step 1: Get the list of device types
 
 ### Request
 
@@ -15,7 +15,8 @@ GET {Device Simulation endpoint}/devicetypes
 Content-Type: application/json; charset=utf-8
 
 {
-    "DeviceTypes": [
+    Count: ...
+    "Items": [
         {
             "Id": "11110000-1111-0000-0000-000011110000",
             "Name": "Elevator",
@@ -28,14 +29,19 @@ Content-Type: application/json; charset=utf-8
             "Description": "Simulated Chiller with temperature and humidity sensors",
             $metadata
         }
-    ],
-    $metadata
+    ]
+    "$metadata": {
+        $type: DeviceTypesList;1
+        $uri: {Device Simulation endpoint}/devicetypes
+    }
 }
 ```
 
-## Step 2: UI form
+## Step 2: Render UI form
 
-Use the above response to prepare a form for the user, e.g. the list of device types that can be simulated. Allow the user to fill the form, entering name, description and logo, then proceed with creating the simulation and customizing the solution (in this order).
+Use the above response to prepare a form for the user, e.g. the list of device types that can be simulated.
+
+Allow the user to fill the form, entering name, description and logo, then proceed with creating the simulation and customizing the solution (in this order).
 
 ## Step 3: Create simulation
 
@@ -77,7 +83,7 @@ Content-Type: application/json; charset=utf-8
 
 The simulation API returns the entire simulation object, that the UI doesn't need. In case of error, the UI should retry, before proceeding with the next step, or prompt the user.
 
-## Step 4: Customize the solution
+## Step 4: Customize the solution style
 
 ### Request
 
@@ -92,10 +98,10 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-Note that "styles" is the collection name, and "1" is the resource ID, so the API is consistent with other endpoints (e.g. the simulation API, which allows only 1 simulation).
-This design allows future extensions, e.g. allowing multiple styles.
-
-The payload should include all the styling details. The icon should be saved to a public folder, and the response should include the URL to the logo.
+Notes:
+* "styles" is the collection name, and "1" is the resource ID, so the API is consistent with other endpoints (e.g. the simulation API, which allows only 1 simulation). This design allows future extensions, e.g. allowing multiple styles.
+* The payload should include all the styling details.
+* The icon should be saved to a public folder, and the response should include the URL to the logo.
 
 ### Response
 
@@ -110,7 +116,7 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-## Step 5: Load the customization settings when starting the SPA
+## Step 5: Load the customization settings when the SPA starts
 
 ### Request
 

@@ -48,7 +48,7 @@ The second method is used when the URL would be too long otherwise (which would 
    }
    ```
 
-When a list is retrieved with GET, and the list has a "next page", the $metadata contains a link to the next page. If the list is retrieved with POST, the UI prepares the query options with the right combination of `limit` and `skip` values.
+When a list is retrieved with pagination, and the list has a "next page", the $metadata contains a link to the next page (without the device IDs though). If the list needs to be retrieved with POST because the URI would be too long, the UI is responsible to prepare the payload with the right query options (i.e. the right combination of `limit` and `skip`).
 
 **Common query parameters**
 
@@ -56,8 +56,9 @@ The following parameters are implemented only when there is a use case, otherwis
 
 * `from={time}`: starting point of a time based list
 * `to={time}`: end point of a time based list
-* `sampling={ISO 8601 duration}`: used to reduce the number of items returned in a time based list (e.g. "PT5M" => "return 1 record for each 5 minute period")
 * `limit={count}`: maximum number of items to return
+* `grouplimit={count}`: used when returning items grouped by device, to limit the number of items for each device (e.g. "retrieve last 10 alerts for device A, B and C" returns up to 30 alerts)
+* `sampling={ISO 8601 duration}`: used to reduce the number of items returned in a time based list (e.g. "PT5M" => "return 1 record for each 5 minute period")
 * `skip={count}`: items to skip from the top, used for pagination
 * `order={asc|desc}`: used for timestamped record lists. "asc" is the default order.
 * `totalcount={Y|N}`: whether to calculate the total number of items
