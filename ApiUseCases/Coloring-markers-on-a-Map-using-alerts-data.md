@@ -1,5 +1,35 @@
 ![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/map.png)
 
+_[Hui]_
+
+In RM1.6, we have the following logic to show color:
+if a device has alert in the past 10 mins, we show as red (even the alert is closed -- need justification from PM since there is no state for alert in Rm1.6)
+if a device has alert in the past 1 hour (10mins,1hour], we show as min.
+
+For this purpose, we may want to simplify the API to retrieve the last alert for given deviceId in a given time range.
+
+```
+GET {Device Telemetry endpoint}/alerts?from={time}&to={time}&grouplimit=1&devices=id1,id2,id3,...&fields=deviceid,time
+Content-Type: application/json; charset=utf-8
+
+response:
+{
+    Count: ...
+    Items: [
+        {
+            deviceid, time
+        },
+        {
+            deviceid, time
+        },
+        ...
+    ]
+}
+
+```
+
+_[/Hui]_
+
 See "[Showing devices on a Map](Showing-devices-on-a-Map)" to see how to put devices on a map, and add the following steps.
 
 Get the list of alerts from the Device Telemetry API.
