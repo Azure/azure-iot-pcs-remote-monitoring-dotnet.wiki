@@ -1,45 +1,5 @@
 ![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/alarmstable.png)
 
-_[Hui]_
-This table need the aggregated number, not individual alert. We should support this to reduce unnecessary content come to client.
-
-```
-GET {Device Telemetry endpoint}/alerts/statistics?from=NOW-PT24H&to=NOW
-Content-Type: application/json; charset=utf-8
-
-response:
-[
-    {
-       status: "Open"
-       alertRuleId: 0001
-       descrption: "Temperature > 60"
-       devicecount: 2
-       lastalerttime: "6/27/2017 13:10"
-       detailurl: {how to get the alarms based on status/ruleId/time}
-    },
-    {
-       status: "Open"
-       alertRuleId: 0002
-       descrption: "Temperature > 90"
-       devicecount: 1
-       lastalerttime: "6/27/2017 13:10"
-       detailurl: {how to get the alarms based on status/ruleId/time}
-    },
-    {
-       status: "Closed"
-       alertRuleId: 0001
-       descrption: "Temperature > 60"
-       deviceCount: 2
-       lastalerttime: "6/27/2017 13:10"
-       detailurl: {how to get the alarms based on status/ruleId/time}
-    }
-    ...
-]
-
-```
-
-_[/Hui]_
-
 How to get all the alerts for the past 24 hours, for a given group of devices.
 
 It's also possible to get all the alerts, skipping step one below, and removing the `devices` filter in step two.
