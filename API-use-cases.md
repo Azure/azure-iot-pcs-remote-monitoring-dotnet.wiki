@@ -1,4 +1,4 @@
-* [Showing a drop down with the list of available groups](Showing-a-drop-down-with-the-list-of-available-groups)
+* [Showing and managing device groups](Show-manage-device-groups)
 * [Showing devices on a Map](Showing-devices-on-a-Map)
 * [Coloring markers on a Map using alerts data](Coloring-markers-on-a-Map-using-alerts-data)
 * [Creating a Line Graph showing device telemetry](Creating-a-Line-Graph-showing-device-telemetry)
