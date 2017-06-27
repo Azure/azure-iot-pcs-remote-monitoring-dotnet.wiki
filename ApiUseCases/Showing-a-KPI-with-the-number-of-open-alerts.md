@@ -1,3 +1,5 @@
+![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/kpi.png)
+
 ## Step 1: Get the list of alerts
 
 Get the total count of open or acknoledged alerts, without actually fetching the alerts data, i.e. use `totalcount=y` and `limit=0`.
