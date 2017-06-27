@@ -1,3 +1,5 @@
+![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/alarmstable.png)
+
 How to get all the alerts for the past 24 hours, for a given group of devices.
 
 It's also possible to get all the alerts, skipping step one below, and removing the `devices` filter in step two.
