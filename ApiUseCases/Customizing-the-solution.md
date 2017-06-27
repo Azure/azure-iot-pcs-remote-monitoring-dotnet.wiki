@@ -1,3 +1,4 @@
+![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/UIcustomization.png)
 
 Note: only one simulation can be created, and cannot be modified. See the [simulation API specs](https://github.com/Azure/device-simulation-dotnet/wiki).
 
