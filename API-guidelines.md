@@ -3,7 +3,7 @@
 * Timestamped lists are sorted by time, ascending or descending, using the `order` query parameter.
 * API calls always return entire objects (bandwidth optimization is not in the current scope).
 * Every object has a `$metadata` property with links, schema and versioning details.
-* When an API returns a list, the list is paginated, with maximum 10000 items per page. The same is applied for nested lists (e.g. multiple devices telemetry).
+* When an API returns a list, the list is paginated, with maximum 10000 items per page.
 
 ### Creating a resource
 
