@@ -1,3 +1,5 @@
+![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/map.png)
+
 The list of devices is provided by the IoT Hub Manager API.
 
 The device telemetry, which includes the (geo)location, is provided by the Device Telemetry API.
