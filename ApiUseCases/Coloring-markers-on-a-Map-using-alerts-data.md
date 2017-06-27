@@ -1,3 +1,5 @@
+![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/map.png)
+
 See "[Showing devices on a Map](Showing-devices-on-a-Map)" to see how to put devices on a map, and add the following steps.
 
 Get the list of alerts from the Device Telemetry API.
