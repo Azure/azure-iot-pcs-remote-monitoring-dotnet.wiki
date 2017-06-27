@@ -4,6 +4,7 @@
 * API calls always return entire objects (bandwidth optimization is not in the current scope).
 * Every object has a `$metadata` property with links, schema and versioning details.
 * When an API returns a list, the list is paginated, with maximum 10000 items per page.
+* All API endpoints are versioned. Currently all API endpoints use a `/v1/` path prefix.
 
 ### Creating a resource
 
@@ -24,7 +25,7 @@ Resources can be updated in two ways:
 
 Both requests pass the resource ETag to manage optimistic concurrency.
 
-PATCH is not always implemented, we currently use only to start/stop simulations.
+PATCH is not always implemented, we currently use PATCH only to start/stop simulations.
 
 ### Fetching a resource
 
@@ -35,11 +36,11 @@ The response is the same returned by resource creation and update.
 ### Fetching a list
 
 Lists can be fetched in two ways.
-The first is the preferred method, when the query parameters fits in the URL.
+The first is the preferred method, and should be used when the query parameters fit in the URL.
 The second method is used when the URL would be too long otherwise (which would result in HTTP Error 414).
 
 1. `GET {endpoint}/{collection name}?{query options}`
-2. `POST {endpoint}/{collection name}-query`
+2. `POST {endpoint}/{collection name}-query` (note the "-query" suffix)
    ```
    {
        Query: {
@@ -48,11 +49,11 @@ The second method is used when the URL would be too long otherwise (which would 
    }
    ```
 
-When a list is retrieved with pagination, and the list has a "next page", the $metadata contains a link to the next page (without the device IDs though). If the list needs to be retrieved with POST because the URI would be too long, the UI is responsible to prepare the payload with the right query options (i.e. the right combination of `limit` and `skip`).
+When a list is retrieved with pagination, and the list has a "next page", the $metadata object in the response contains a link to the next page (without the device IDs though). If the list needs to be retrieved with POST because the URI would be too long, the UI is responsible to prepare the payload with the right query options (i.e. the right combination of `limit` and `skip`).
 
 **Common query parameters**
 
-The following parameters are implemented only when there is a use case, otherwise they are ignored.
+The following parameters are implemented only when there is a use case, otherwise they are ignored. Key and values are not case sensitive, though query parameters should be lowercased, and payload keys should be camel-cased.
 
 * `from={time}`: starting point of a time based list
 * `to={time}`: end point of a time based list
@@ -67,6 +68,8 @@ The following parameters are implemented only when there is a use case, otherwis
     * Due to implementation details and scalability factors, the count might be approximated
 
 **Sampling**
+
+Sampling is used when retrieving telemetry for long periods, in cases where a normal result could contain thousands or hundreds of thousands of records. When sampling, the backend web service returns only a subset of the actual records.
 
 When sampling a list, the backend service does not calculate average values. Sampling is used only to pass through a manageable amount of records, when a UI graph is showing data for long periods like weeks, months, etc.
 
