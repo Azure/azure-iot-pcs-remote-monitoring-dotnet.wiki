@@ -1,65 +1,132 @@
 
 Note: only one simulation can be created, and cannot be modified. See the [simulation API specs](https://github.com/Azure/device-simulation-dotnet/wiki).
 
-1. Get the list of available device types:
-    `GET {Simulation API}/v1/devicetypes`
-    ```
-    Content-Type: application/json; charset=utf-8
+## Step 1: Get the list of devices
 
-    {
-        "Items": [
-            {
-                "Id": "11110000-1111-0000-0000-000011110000",
-                "Name": "Elevator",
-                "Description": "Simulated Elevator with floor number sensor"
-                $metadata
-            },
-            {
-                "Id": "22220000-2222-0000-0000-000022220000",
-                "Name": "Chiller",
-                "Description": "Simulated Chiller with temperature and humidity sensors",
-                $metadata
-            }
-        ],
-        $metadata
-    }
-    ```
-2. Use the list of device types to prepare the UI Form
-3. Allow the use to enter name, description, logo, select device types to simulation
-4. To customize the PCS user interface
-    `PUT {UI Config}/v1/ui-config`
-    ```
-    Content-Type: application/json; charset=utf-8
+### Request
 
-    {
-        name
-        description
-        icon as base64
-    }
-    ```
-5. Create the simulation
-    `POST {Simulation API}/v1/simulations`
-    ```
-    Content-Type: application/json; charset=utf-8
+```
+GET {Device Simulation endpoint}/devicetypes
+```
 
-    {
-        "Enabled": true,
-        "DeviceTypes": [
-            {
-                "Id": "11110000-1111-0000-0000-000011110000",
-                "Count": 3
-            },
-            {
-                "Id": "22220000-2222-0000-0000-000022220000",
-                "Count": 1
-            }
-        ]
-    }
-    ```
-    To create a standard simulation instead, use:
-    `POST {Simulation API}/v1/simulations?template=default`
-    ```
-    Content-Type: application/json; charset=utf-8
-    
-    { "Enabled": true }
-    ```
+### Response
+
+```
+Content-Type: application/json; charset=utf-8
+
+{
+    "DeviceTypes": [
+        {
+            "Id": "11110000-1111-0000-0000-000011110000",
+            "Name": "Elevator",
+            "Description": "Simulated Elevator with floor number sensor"
+            $metadata
+        },
+        {
+            "Id": "22220000-2222-0000-0000-000022220000",
+            "Name": "Chiller",
+            "Description": "Simulated Chiller with temperature and humidity sensors",
+            $metadata
+        }
+    ],
+    $metadata
+}
+```
+
+## Step 2: UI form
+
+Use the above response to prepare a form for the user, e.g. the list of device types that can be simulated. Allow the user to fill the form, entering name, description and logo, then proceed with creating the simulation and customizing the solution (in this order).
+
+## Step 3: Create simulation
+
+### Request
+
+To create a standard simulation:
+
+```
+POST {Device Simulation endpoint}/simulations?template=default
+Content-Type: application/json; charset=utf-8
+
+{
+    "Enabled": true
+}
+```
+
+To create a customized simulation:
+
+```
+POST {Device Simulation endpoint}/simulations
+Content-Type: application/json; charset=utf-8
+
+{
+    "Enabled": true,
+    "DeviceTypes": [
+        {
+            "Id": "11110000-1111-0000-0000-000011110000",
+            "Count": 3
+        },
+        {
+            "Id": "22220000-2222-0000-0000-000022220000",
+            "Count": 1
+        }
+    ]
+}
+```
+
+### Response
+
+The simulation API returns the entire simulation object, that the UI doesn't need. In case of error, the UI should retry, before proceeding with the next step, or prompt the user.
+
+## Step 4: Customize the solution
+
+### Request
+
+```
+PUT {UI Config endpoint}/styles/1
+Content-Type: application/json; charset=utf-8
+
+{
+    name
+    description
+    logo as base64
+}
+```
+
+Note that "styles" is the collection name, and "1" is the resource ID, so the API is consistent with other endpoints (e.g. the simulation API, which allows only 1 simulation).
+This design allows future extensions, e.g. allowing multiple styles.
+
+The payload should include all the styling details. The icon should be saved to a public folder, and the response should include the URL to the logo.
+
+### Response
+
+```
+Content-Type: application/json; charset=utf-8
+
+{
+    name
+    description
+    logo URL
+    etc.
+}
+```
+
+## Step 5: Load the customization settings when starting the SPA
+
+### Request
+
+```
+GET {UI Config endpoint}/styles/1
+```
+
+### Response
+
+```
+Content-Type: application/json; charset=utf-8
+
+{
+    name
+    description
+    logo URL
+    etc.
+}
+```
