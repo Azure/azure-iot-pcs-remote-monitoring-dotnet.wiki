@@ -1,33 +1,5 @@
 ![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/piecharts.png)
 
-[Hui]
-This is query the percentage of devices according to a given twin property. 
-For example:
-For reported.factory: there are 8 of them from "factory1", 5 from "factory2", 1 from "factory3".
-
-```
-GET {IoT Hub manager endpoint}/devices/statictics?query={query}&groupby=reported.factory
-
-response:
-[
-  {
-     groupbyValues= [{reported.factory:"factory1"}]
-     devicecount = 8
-  },
-  {
-     groupbyValues= [{reported.factory:"factory2"}]
-     devicecount = 5
-  },
-  {
-     groupbyValues= [{reported.factory:"factory3"}]
-     devicecount = 1
-  }
-]
-
-```
-
-
-[/Hui]
 
 # Step 1: Get the list of devices
 
