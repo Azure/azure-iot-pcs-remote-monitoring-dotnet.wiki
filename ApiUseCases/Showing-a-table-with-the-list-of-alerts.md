@@ -8,7 +8,7 @@ GET {Device Telemetry endpoint}/alerts/statistics?from=NOW-PT24H&to=NOW
 Content-Type: application/json; charset=utf-8
 
 response:
-{
+[
     {
        status: "Open"
        alertRuleId: 0001
@@ -34,7 +34,7 @@ response:
        detailurl: {how to get the alarms based on status/ruleId/time}
     }
     ...
-}
+]
 
 ```
 
