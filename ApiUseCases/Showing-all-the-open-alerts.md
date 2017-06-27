@@ -9,13 +9,13 @@ In this example, the UI retrieves the 10 most recent alerts. If there are more a
 Request with GET:
 
 ```
-GET {Device Telemetry API}/v1/alerts?from={time}&to={time}&order=desc&limit=10&status=!closed
+GET {Device Telemetry endpoint}/alerts?from={time}&to={time}&order=desc&limit=10&status=!closed
 ```
 
 Request with POST:
 
 ```
-POST {Device Telemetry API}/v1/alerts-query
+POST {Device Telemetry endpoint}/alerts-query
 Content-Type: application/json; charset=utf-8
 
 {

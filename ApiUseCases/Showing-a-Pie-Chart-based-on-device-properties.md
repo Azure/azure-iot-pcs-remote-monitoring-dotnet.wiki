@@ -1,5 +1,5 @@
 1. Get the devices from IoT Hub Manager, passing a query based on the property
-    `GET {IoT Hub manager}/v1/devices?query={query}`
+    `GET {IoT Hub manager endpoint}/devices?query={query}`
     ```
     Content-Type: application/json; charset=utf-8
     

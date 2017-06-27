@@ -9,13 +9,13 @@ Get the list of alerts from the Device Telemetry API.
 Request with GET:
 
 ```
-GET {Device Telemetry API}/v1/alerts?from={time}&to={time}&order=desc&limit=1&devices=id1,id2,id3,...&status=!closed
+GET {Device Telemetry endpoint}/alerts?from={time}&to={time}&order=desc&limit=1&devices=id1,id2,id3,...&status=!closed
 ```
 
 Request with POST:
 
 ```
-POST {Device Telemetry API}/v1/alerts-query
+POST {Device Telemetry endpoint}/alerts-query
 Content-Type: application/json; charset=utf-8
 
 {

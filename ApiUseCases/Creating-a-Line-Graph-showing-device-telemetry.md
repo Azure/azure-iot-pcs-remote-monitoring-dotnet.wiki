@@ -5,7 +5,7 @@ The user selects a device group, which implicitly define the query to use to fet
 ### Request
 
 ```
-GET {IoT Hub manager}/v1/devices?query={query}
+GET {IoT Hub manager endpoint}/devices?query={query}
 ```
 
 ### Response
@@ -35,7 +35,7 @@ Depending on the time range, the UI might want to reduce the amount of data rece
 Request with GET:
 
 ```
-GET {Device Telemetry API}/v1/messages?from={time}&to={time}&sampling={duration}&devices=id1,id2,id3,...
+GET {Device Telemetry endpoint}/messages?from={time}&to={time}&sampling={duration}&devices=id1,id2,id3,...
 ```
 
 Request with POST:

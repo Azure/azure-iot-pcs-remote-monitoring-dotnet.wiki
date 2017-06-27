@@ -9,7 +9,7 @@ The user selects a device group, which implicitly define the query to use to fet
 ### Request
 
 ```
-GET {IoT Hub manager}/v1/devices?query={query}
+GET {IoT Hub manager endpoint}/devices?query={query}
 ```
 
 ### Response
@@ -39,13 +39,13 @@ The color and size of the marker on the map might depend on the telemetry values
 Request with GET:
 
 ```
-GET {Device Telemetry}/v1/messages?from={time}&to={time}&order=desc&limit=1&devices=id1,id2,id3,...
+GET {Device Telemetry endpoint}/messages?from={time}&to={time}&order=desc&limit=1&devices=id1,id2,id3,...
 ```
 
 Request with POST:
 
 ```
-POST {Device Telemetry}/v1/messages-query
+POST {Device Telemetry endpoint}/messages-query
 Content-Type: application/json; charset=utf-8
 
 {

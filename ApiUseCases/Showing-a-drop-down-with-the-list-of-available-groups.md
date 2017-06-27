@@ -4,7 +4,7 @@ Each group has an ID, a Name and a Query used to retrieve devices.
 ### Request
 
 ```
-GET {ConfigUI}/v1/device-groups
+GET {UI Config endpoint}/device-groups
 ```
 
 ### Response

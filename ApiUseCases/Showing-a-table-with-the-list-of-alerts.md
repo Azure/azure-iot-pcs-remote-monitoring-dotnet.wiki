@@ -7,7 +7,7 @@ The user selects a device group, which implicitly define the query to use to fet
 ### Request
 
 ```
-GET {IoT Hub manager}/v1/devices?query={query}
+GET {IoT Hub manager endpoint}/devices?query={query}
 ```
 
 ### Response
@@ -33,13 +33,13 @@ Note that the response might change over time, for instance when devices are add
 Request with POST:
 
 ```
-GET {Device Telemetry API}/v1/alerts?from=NOW-PT24H&to=NOW&order=desc&devices=id1,id2,id3,...
+GET {Device Telemetry endpoint}/alerts?from=NOW-PT24H&to=NOW&order=desc&devices=id1,id2,id3,...
 ```
 
 Request with POST:
 
 ```
-POST {Device Telemetry API}/v1/alerts-query
+POST {Device Telemetry endpoint}/alerts-query
 Content-Type: application/json; charset=utf-8
 
 {
