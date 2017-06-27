@@ -1,3 +1,5 @@
+![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/linegraph.png)
+
 ## Step 1: Get the list of devices
 
 The user selects a device group, which implicitly defines the query to use to fetch the list of devices. See the Config UI API for more information.
