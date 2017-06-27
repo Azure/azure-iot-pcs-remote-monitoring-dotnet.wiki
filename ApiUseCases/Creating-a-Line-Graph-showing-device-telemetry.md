@@ -3,7 +3,7 @@
 [Hui]
 ### Step 1: Get the list of device groups
 ```
-GET {UI Config endpoint}/groups
+GET {UI Config endpoint}/device-groups
 Content-Type: application/json; charset=utf-8
 
 response:
@@ -26,7 +26,7 @@ response:
 Assume the supportedTelemetryTypes is in device twin reported property. 
 Options: aggregate in IoTHubManager
 ```
-GET {IoT Hub manager endpoint}/devices/supportedTelemetryType?query={query}
+GET {IoT Hub manager endpoint}/devices/supportedTelemetryTypes?query={query}
 Content-Type: application/json; charset=utf-8
 
 response:
