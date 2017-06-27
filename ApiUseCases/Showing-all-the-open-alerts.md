@@ -1,5 +1,8 @@
 To show the open alerts in the user interface, the client should show them in pages, starting from the most recent.
 
+`[Hui]If we could support by alert rule id, it will be better.`
+
+
 To retrieve all the alerts regardless of the device, the UI invokes the Device Telemetry web service without passing a list of devices.
 On the other hand, it's also possible to request alerts for a list of devices, using the same syntax used to retrieve telemetry.
 
