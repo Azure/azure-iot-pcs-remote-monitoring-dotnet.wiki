@@ -42,8 +42,6 @@ For a given period, the UI gets the telemetry from the Device Telemetry API. Eac
 
 The color and size of the device marker on the map might depend on the telemetry values. For example, the size of the marker could depend on the temperature value, or the number of people in a building, etc. To set a device color using it's alert status instead, see "[Coloring markers on a Map using alerts data](Coloring-markers-on-a-Map-using-alerts-data)".
 
-_**__ [Hui]The location information in RM1.6 are stored in reported property in twin. If we continue support this, we should query device twin.__**_
-
 ### Request
 
 Request with GET:
