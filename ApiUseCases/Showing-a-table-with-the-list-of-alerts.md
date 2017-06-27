@@ -40,7 +40,7 @@ Note that the response might change over time, for instance when devices are add
 
 ### Request
 
-Request with POST:
+Request with GET:
 
 ```
 GET {Device Telemetry endpoint}/alerts?from=NOW-PT24H&to=NOW&order=desc&devices=id1,id2,id3,...
