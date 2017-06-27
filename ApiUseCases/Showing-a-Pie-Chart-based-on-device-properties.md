@@ -30,7 +30,7 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-Note that the response might change over time, for instance when devices are added or removed, and when device properties change. For instance it possible to create a query like "all devices with firmware 1.2", which would return a different list over time. The UI decides whether to cache and reuse the query result, or whether to repeat the query to refresh the response.
+Note that the content of the response might change over time, for instance when devices are added or removed, and when device properties change. For instance a query like "all devices with firmware 1.2" would return a different list over time. The UI decides whether to cache and reuse the query result, or whether to repeat the query to refresh the response.
 
 ## Step 2: Calculate pie chart data
 
