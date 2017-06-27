@@ -9,20 +9,20 @@ For reported.factory: there are 8 of them from "factory1", 5 from "factory2", 1 
 GET {IoT Hub manager endpoint}/devices/statictics?query={query}&groupby=reported.factory
 
 response:
-{
-  [
-     twinvalue = "factory1",
+[
+  {
+     groupbyValues= [{reported.factory:"factory1"}]
      devicecount = 8
-  ],
-  [
-     twinvalue = "factory2",
+  },
+  {
+     groupbyValues= [{reported.factory:"factory2"}]
      devicecount = 5
-  ],
-  [
-     twinvalue = "factory3",
+  },
+  {
+     groupbyValues= [{reported.factory:"factory3"}]
      devicecount = 1
-  ]
-}
+  }
+]
 
 ```
 
