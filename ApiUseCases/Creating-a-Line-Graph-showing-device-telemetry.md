@@ -1,7 +1,48 @@
 ![](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/wiki/linegraph.png)
 
 [Hui]
-## Step 1: Get the list of devices
+### Step 1: Get the list of device groups
+```
+GET {UI Config endpoint}/groups
+Content-Type: application/json; charset=utf-8
+[
+    {
+    Id: 00001
+    DisplayName: "(all)"
+    Query: "select * from devices"
+    },
+    {
+    Id: 00002
+    DisplayName: "factory1"
+    Query: "select * from devices where Properties.Desired.Manufacturer = 'factory1'"
+    }
+    ...
+]
+```
+
+### Step 2: Get the list of telemetry types according to chosen group
+Assume the supportedTelemetryTypes is in device twin reported property. 
+Options: aggregate in IoTHubManager
+```
+GET {IoT Hub manager endpoint}/devices/supportedTelemetryType?query={query}
+Content-Type: application/json; charset=utf-8
+["Humility"," Temperature"]
+```
+
+### Step 3: Get the real time telemetry according to chosen group, and telemetry types
+Same as below. 
+One question: do we want to put filter for telemetry type?
+```
+{
+    From: {time}
+    To: {time}
+    Sampling: {duration}
+    TelemetryTypes: ["Humility"," Temperature"]
+    Devices: [ "id1", "id2", "id3", ..., "id 1000" ]
+}
+
+```
+
 [/Hui]
 
 ## Step 1: Get the list of devices
