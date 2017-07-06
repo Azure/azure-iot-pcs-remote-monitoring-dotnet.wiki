@@ -1,14 +1,16 @@
-TO DO
-
 Network configuration
 =====================
 
 The network configuration depends on the way microservices are deployed. Here's a quick summary.
 
-* The service is launched from an IDE: use correct port, see the list below. When launching multiple microservices, they listen all on 127.0.0.1, each on a different port.
-* The service is running via Docker or Docker compose in a development environment: use port 8080 internally, and map the port externally using the list below. When launching multiple microservices, they listen all on 127.0.0.1, each on a different port.
-* The service is running in Kubernetes: use port 8080. When launching multiple microservices, each has a dedicated IP.
-* The service is running in Mesos/Marathon: use port 8080 internally, and service discovery externally (typically ports 10000+). When running multiple microservices, IP and Ports are assigned automatically by Marathon.
+* When launching a microservice, pass an environment variable specifying the TCP port to use. Each microservice uses a dedicated environment variable, for instance `PCS_AUTHENTICATION_WEBSERVICE_PORT`, `PCS_IOTHUBMANAGER_WEBSERVICE_PORT`, `PCS_DEVICESIMULATION_WEBSERVICE_PORT` etc.
+* Microservices need to talk to each other. Provide the URL of the required services using environment variables, e.g. `PCS_IOTHUBMANAGER_WEBSERVICE_URL` with value `http://127.0.0.1:9002/v1`
+* When running the microservices manually from an IDE, Docker or Docker compose, for consistency use the corresponding ports below.
+* When running the microservices with Kubernetes, each container has a dedicated IP, so there is no port conflict. Anyway, for consistency, use the corresponding ports below.
+* when running the microservices with Mesos/Marathon, let Marathon assign the ports automatically (typically ports 10000+), and use the auto-generated environment variables to populate the microservices configuration.
+
+TCP ports assigned to PCS services
+==================================
 
 Public services:
 * 9001: PCS Authentication web service
