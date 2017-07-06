@@ -13,6 +13,7 @@ TCP ports assigned to PCS services
 ==================================
 
 Public services:
+* 9000: PCS WebUI
 * 9001: PCS Authentication web service
 * 9002: IoT Hub Manager web service
 * 9003: Device Simulation web service
