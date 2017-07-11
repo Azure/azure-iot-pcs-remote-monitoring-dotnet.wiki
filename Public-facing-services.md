@@ -28,7 +28,7 @@ This microservice allows the User Interface to **read the telemetry** sent by th
 
 Telemetry, Rules and Alerts are managed through the RESTful endpoint provided by this microservice.
 
-## [PCS UI Configuration](https://github.com/Azure/pcs-uiconfig-dotnet/wiki))
+## [PCS UI Configuration](https://github.com/Azure/pcs-uiconfig-dotnet/wiki)
 
 The User Interface Configuration microservice provides a RESTful endpoint that **allows the User Interface to be customized**, for instance creating **Groups** (which are based on IoT Hub Queries), setting the PCS **name and description**, and to upload a **Logo** to customize the aspect of the solution.
 
