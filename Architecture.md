@@ -1,4 +1,4 @@
-[![Click to open](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/architecture.png)](https://raw.githubusercontent.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/master/docs/architecture.png?token=AAWpQcBvjIXwwCEYVyTgWLHqM9bomqVAks5ZWqnhwA%3D%3D)
+[![Click to open](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/architecture.png)](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/architecture.png)
 
 [Open in draw.io][drawio-url] and open https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/PCS-architecture.xml
 
