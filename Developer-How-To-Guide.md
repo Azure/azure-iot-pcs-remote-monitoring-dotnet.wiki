@@ -9,7 +9,11 @@
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
 
 ## Deploy a PCS from the command line
-TODO
+1. Clone the pcs-cli repo
+   ```
+   git clone https://github.com/Azure/pcs-cli.git
+   ```
+1. Follow the instructions in the README.md for [How to use the CLI](https://github.com/Azure/pcs-cli#how-to-use-the-cli)
 
 ## SSH into a VM
 **Prerequisites**
