@@ -1,19 +1,30 @@
 # How To...
 * [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
 * [SSH into a VM](#ssh-into-a-vm)
+* [Replace a running container](#replace-a-running-container)
+* [Running the PCS Web UI against deployed services](running-the-pcs-web-ui-against-deployed-services)
+* [Updating deployed containers](#updating-deployed-containers)
+* [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
+* [Changing container names](changing-container-names)
+* [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
 
 ## Deploy a PCS from the command line
 TODO
 
 ## SSH into a VM
-**Prerequisite**
-- To SSH into a VM, need to know your VM sign in information from deployment
+**Prerequisites**
+* To SSH into a VM, need to know your VM sign in information from deployment
+* Find your VM's SSH address from the Azure Portal.
+    * Navigate to the VM in the Azure Portal (portal.azure.com > Resource Groups > Select Resource Group for your PCS > Select Virtual Machine)
+    * You can also select "Connect" from your VM's portal page which will display your ssh command. 
 
-- To sign into a VM, use your username followed by the IP address of the VM and enter your sign in credentials.
-  ex: `ssh myusername@12.34.567.890`
-- To find your VM's IP address:
-    - Navigate to the VM in the Azure Portal (portal.azure.com > Resource Groups > Select Resource Group for your PCS > Select Virtual Machine)
-    - You can also select "Connect" from your VM's portal page which will display your ssh command. 
+**Sign into a VM**
+* To sign into a VM, use your username followed by the IP address of the VM and enter your sign in credentials.
+  ```
+  ssh myusername@12.34.567.890
+  ```
+
+
 
 ## Replace a running container
 ### Basic
@@ -25,7 +36,7 @@ TODO
 ## Running the PCS Web UI against deployed services
 TODO
 
-## Updating a deployed container
+## Updating deployed containers
 TODO
 
 ## Deploying containers from custom docker-hub account
