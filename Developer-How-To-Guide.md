@@ -28,7 +28,7 @@
   ssh myusername@12.34.567.890
   ```
 
-## Start simulations from the VM
+## Start simulations from VM
 1. Sign into the vm with the instructions above
 1. navigate to the app folder from the home directory: `cd /app`
 1. run the simulation script from the terminal
@@ -42,8 +42,17 @@
    ```
 
 ## Replace a running container
+* These instructions are for pulling the latest from the default pcs dockerhub images, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
+
 ### Basic
-- SSH into your deployment's VM (ex: myusername@12.34.567.890)
+1. SSH into your deployment's VM using the instructions above
+1. navigate to the app folder from the home directory: `cd /app`
+1. run the start.sh script from the terminal
+   ```
+   ./start.sh
+   ```
+
+   This will reset all of the environment variables needed for your containers and redeploy the services based on the latest images in dockerhub. 
 
 ### Standard
 TODO
