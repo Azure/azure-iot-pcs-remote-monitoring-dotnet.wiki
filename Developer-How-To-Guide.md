@@ -23,12 +23,23 @@
     * You can also select "Connect" from your VM's portal page which will display your ssh command. 
 
 **Sign into a VM**
-* To sign into a VM, use your username followed by the IP address of the VM and enter your sign in credentials.
+* To sign into a VM using bash, use your username followed by the IP address of the VM and enter your sign in credentials.
   ```
   ssh myusername@12.34.567.890
   ```
 
+## Start simulations from the VM
+1. Sign into the vm with the instructions above
+1. navigate to the app folder from the home directory: `cd /app`
+1. run the simulation script from the terminal
+   ```
+   ./simulate.sh
+   ```
 
+   This will create the default simulations with the following command
+   ```
+   POST https://localhost/devicesimulation/v1/simulations?template=default
+   ```
 
 ## Replace a running container
 ### Basic
