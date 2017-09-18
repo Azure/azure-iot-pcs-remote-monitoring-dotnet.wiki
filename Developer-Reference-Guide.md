@@ -1,4 +1,5 @@
-# How To...
+# Reference Guide
+This article provides a list of frequently used tasks in the day-to-day development process in the Remote monitoring solution. 
 * [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
 * [SSH into a VM](#ssh-into-a-vm)
 * [Replace a running container](#replace-a-running-container)
