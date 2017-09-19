@@ -116,7 +116,13 @@ web proxy for your cluster (it will start a local server at http://127.0.0.1:800
 `az acs kubernetes browse -g {myResourceGroupName} -n {myClusterName} --ssh-key-file {path to ssh file}`
 
 ## Running the PCS Web UI against deployed services
-TODO 
+If you have your pcs up and running and would like to customize the UI, you can start implementing against deployed services by updating the endpoint listed in the [.env](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/.env) file.
+
+```
+REACT_APP_BASE_SERVICE_URL={your-endpoint-url-from-pcs-cli}
+```
+
+More info in the [README.MD for the pcs-remote-monitoring-webui](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/README.md)
 
 ## Deploying containers from custom docker-hub account
 In order to deploy your own changes to a pcs deployment, you will need to edit the build and deployment scripts in {repo}/scripts/docker to upload the containers to a docker-hub account
