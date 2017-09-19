@@ -2,7 +2,7 @@
 This article provides a list of frequently used tasks in the day-to-day development process in the Remote monitoring solution. 
 * [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
 * [SSH into a VM](#ssh-into-a-vm)
-* [Replace a running container](#replace-a-running-container)
+* [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
 * [Running the PCS Web UI against deployed services](running-the-pcs-web-ui-against-deployed-services)
 * [Updating deployed containers](#updating-deployed-containers)
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
@@ -42,7 +42,7 @@ This article provides a list of frequently used tasks in the day-to-day developm
    POST https://localhost/devicesimulation/v1/simulations?template=default
    ```
 
-## Replace a running container
+## Replace a running container with the latest images from PCS Dockerhub
 * These instructions are for pulling the latest from the default pcs dockerhub images, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 
 ### Basic
@@ -56,7 +56,51 @@ This article provides a list of frequently used tasks in the day-to-day developm
    This will reset all of the environment variables needed for your containers and redeploy the services based on the latest images in dockerhub. 
 
 ### Standard
-TODO
+#### Prerequisites
+1. Clone [pcs-cli repo](https://github.com/Azure/pcs-cli)
+1. [Install az](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli)
+1. [Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
+1. Access to the Subscription with your deployment
+1. ssh key for kubernetes 
+
+#### One-time setup to create a container service for Kubernetes
+1. `az login`
+1. `az account set --subscriptions {your-azure-subscription-id}`
+1. `az acs create -n {myClusterName} -d {myDNSPrefix} -g {resouceGroup} -t kubernetes --generate-ssh-keys`
+1. `az acs kubernetes get-credentials -g {myResorceGroupName} -n {myClusterName} --ssh-key-file ~\.ssh\{path-to-ssh-key}`
+
+#### To deploy Docker images through Kubernetes
+Verify that you have access with `kubectl get nodes`
+
+1. `kubectl create -f .\remotemonitoring\scripts\nginx-ingress-controller.yaml`
+1. Go to your resource group on [portal.azure.com](http://portal.azure.com)
+    and set up friendly DNS name for Public IP address that got created in 
+   (One-time setup to create a container service for Kubernetes)[#one-time-setup-to-create-a-container-service-for-kubernetes]. 
+   It will start with **{myClusterName}**. To confirm, match the IP address with
+   "LoadBalancer Ingress" by running `kubectl describe svc nginx-ingress`
+1. Add actual values in the ConfigMap section in file
+   [all-in-one.yaml](https://github.com/Azure/pcs-cli/blob/master/remotemonitoring/scripts/all-in-one.yaml)
+   and
+   [deployment-configmap.yaml](https://github.com/Azure/pcs-cli/blob/master/remotemonitoring/scripts/individual/deployment-configmap.yaml).
+   Values to replace will be of format **"{...}"**. Some examples below.
+    * **{DNS}** with value from step 2
+    * **{IoT Hub connection string}**
+    * **{DocumentDB connection string}**
+1. `kubectl create -f .\remotemonitoring\scripts\all-in-one.yaml`
+
+> **Important** \
+\
+If your account doesn't have the Azure Active Directory (AAD) and subscription
+permissions to create a service principal, then the command generates an error
+similar to **Insufficient privileges to complete the operation**. \
+Also, when using **--generate-ssh-keys**, if one key already exists at
+`~/.ssh/id_rsa` then it will be used.
+
+#### View the Kubernetes Dashboard for Standard Deployments
+To view Kubernetes dashboard, run the following command, which will start a local
+web proxy for your cluster (it will start a local server at http://127.0.0.1:8001/ui):
+
+`az acs kubernetes browse -g {myResourceGroupName} -n {myClusterName} --ssh-key-file {path to ssh file}`
 
 ## Running the PCS Web UI against deployed services
 TODO
