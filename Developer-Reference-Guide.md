@@ -2,12 +2,15 @@
 This article provides a list of frequently used tasks in the day-to-day development process in the Remote monitoring solution. 
 * [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
 * [SSH into a VM](#ssh-into-a-vm)
+* [Start simulations from VM](#start-simulations-from-vm)
 * [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
+* [View the Kubernetes Dashboard for Standard Deployments](#view-the-kubernetes-dashboard-for-standard-deployments)
 * [Running the PCS Web UI against deployed services](running-the-pcs-web-ui-against-deployed-services)
 * [Updating deployed containers](#updating-deployed-containers)
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 * [Changing container names](changing-container-names)
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
+* [What to do when a deployment fails](#what-to-do-when-a-deployment-fails)
 
 ## Deploy a PCS from the command line
 1. Clone the pcs-cli repo
@@ -50,35 +53,35 @@ This article provides a list of frequently used tasks in the day-to-day developm
 1. navigate to the app folder from the home directory: `cd /app`
 
 #### To update all containers
-1. run the update.sh script from the command line
-   ```
-   ./update.sh
-   ```
-      This will update and redeploy every service based on the latest images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/).
-
+To update and redeploy every service based on the latest images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/), run the update.sh script from the command line
+```
+./update.sh
+```
 
 #### To update all containers and environment variables
-1. run the start.sh script from the command line
-   ```
-   ./start.sh
-   ```
+ To reset all of the environment variables needed for your containers and redeploy the services based on the latest images in dockerhub.
 
-   This will reset all of the environment variables needed for your containers and redeploy the services based on the latest images in dockerhub.
+run the start.sh script from the command line
+```
+./start.sh
+```
 
 ### Standard
 #### Prerequisites
-1. Clone [pcs-cli repo](https://github.com/Azure/pcs-cli)
+1. Clone the [pcs-cli repo](https://github.com/Azure/pcs-cli)
 1. [Install az](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli)
 1. [Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
-1. Access to the Subscription with your deployment
+1. Access to the Subscription that created the deployment
 
 #### One-time setup to create a container service for Kubernetes
 1. `az login`
 1. `az account set --subscriptions {your-azure-subscription-id}`
-1. `az acs create -n {myClusterName} -d {myDNSPrefix} -g {resouceGroup} -t kubernetes --generate-ssh-keys`
-1. `az acs kubernetes get-credentials -g {myResorceGroupName} -n {myClusterName} --ssh-key-file ~\.ssh\{path-to-ssh-key}`
+1. Output .ssh credentials for Kubernetes \
+`az acs create -n {myClusterName} -d {myDNSPrefix} -g {resouceGroup} -t kubernetes --generate-ssh-keys`
+1. Set credentials for Kubernetes \
+`az acs kubernetes get-credentials -g {myResorceGroupName} -n {myClusterName} --ssh-key-file ~\.ssh\{path-to-ssh-key}`
 
-#### To deploy Docker images through Kubernetes
+#### Deploy Docker images through Kubernetes
 Verify that you have access with `kubectl get nodes`
 
 1. `kubectl create -f .\remotemonitoring\scripts\nginx-ingress-controller.yaml`
@@ -105,6 +108,7 @@ similar to **Insufficient privileges to complete the operation**. \
 Also, when using **--generate-ssh-keys**, if one key already exists at
 `~/.ssh/id_rsa` then it will be used.
 
+
 #### View the Kubernetes Dashboard for Standard Deployments
 To view Kubernetes dashboard, run the following command, which will start a local
 web proxy for your cluster (it will start a local server at http://127.0.0.1:8001/ui):
@@ -112,19 +116,87 @@ web proxy for your cluster (it will start a local server at http://127.0.0.1:800
 `az acs kubernetes browse -g {myResourceGroupName} -n {myClusterName} --ssh-key-file {path to ssh file}`
 
 ## Running the PCS Web UI against deployed services
-TODO
-
-## Updating deployed containers
-TODO
+TODO 
 
 ## Deploying containers from custom docker-hub account
-How to edit the build and deployment scripts in {repo}/scripts/docker to upload the containers to a docker-hub account
-TODO
+In order to deploy your own changes to a pcs deployment, you will need to edit the build and deployment scripts in {repo}/scripts/docker to upload the containers to a docker-hub account
+
+### Prerequisites
+1. Clone the [pcs-cli repo](https://github.com/Azure/pcs-cli)
+1. [Create a Docker Hub account](https://hub.docker.com/)
+1. Create a Docker Hub repo for each microservice that you would like to redepoly. For example, if you would like to make changes to the Iot Hub Manager .NET project, you would create a docker hub repo for `{your-username}/iothub-manager-dotnet`
+
+### Instructions
+#### Update project with custom changes
+1. Make changes to whatever microservices you would like
+1. When you are satisfied with your results, increment the version number on your project
+   * Version file located in...
+     * {repo}/version for .NET projects
+     * build.sbt file for java projects
+
+#### Modify the docker scripts with your docker hub repo info
+In every repository there is a /scripts/docker folder with scripts to build, run, and publish Docker images. For the repositories that you have made changes to, update this script with your own Docker Hub repository info:
+   * Update the following lines with your own information in the files listed below: \
+       `DOCKER_IMAGE="{your-docker-hub-username/{your-docker-hub-repo}"`
+       * build
+       * build.cmd
+       * publish
+       * publish.cmd
+       * run
+       * run.cmd
+
+       `image: {your-docker-hub-username/{your-docker-hub-repo}`
+       * docker-compose.yml
+   
+#### Generate new Docker images and push to Docker Hub
+For each project that you have made changes to you will need to publish new Docker images to Docker Hub.
+1. cd {your-repo}/scripts/docker
+1. Build Docker image \
+   * Windows cmd prompt:`build`
+   * bash: `./build`
+1. **.NET repos only** - Tag with "latest" \
+   `docker tag {image-id-from-build} {your-docker-hub-username/{your-docker-hub-repo}:latest`
+1. Publish docker image:
+   * Windows cmd prompt:`publish`
+   * bash: `./publish`
+
+1. In the pcs-cli project, locate the file [all-in-one.yaml](https://github.com/Azure/pcs-cli/blob/master/remotemonitoring/scripts/all-in-one.yaml)
+1. For each container that you would like to deploy with custom changes, also update your Docker Hub repo info located in all-in-one.yaml for the changed microservice
+1. Update any references to Docker Hub in the individual service scripts in the [remotemonitoring/individual folder](https://github.com/Azure/pcs-cli/tree/master/remotemonitoring/scripts/individual) that you would like to update
+  - For example in [iothub-manager.yaml](https://github.com/Azure/pcs-cli/blob/master/remotemonitoring/scripts/individual/iothub-manager.yaml), modify the following line to your own Docker Hub image repo
+  - `image: azureiotpcs/iothub-manager-dotnet:latest` -> `image: {your-docker-hub-username/{your-docker-hub-repo}:latest`
+
+#### Follow the steps to update containers
+* [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
 
 ## Changing container names
-How to edit the build and deployment scripts in {repo}/scripts/docker to change the container names 
-TODO
+If you would like to change the name of your containers, you will need to modify the name of the container in the pcs-cli files for:
+* all-in-one.yaml
+* the remotemonitoring/scripts/individual file for the container
+* ingress.yaml
+* deployment-configmap.yaml
+
+After you have renamed the containter in the pcs-cli, you will need to redeploy with the pcs-cli
 
 ## Running all PCS microservices locally
-TODO
-[custom-docker-hub](Deploy-containers-from-custom-docker-hub-account)
+1. Clone all of the repositories in this clickable map:
+[.NET Repo Map](https://azure.github.io/reverse-proxy-dotnet/temp/rmmap.dotnet.html)
+[Java Repo Map](https://azure.github.io/reverse-proxy-dotnet/temp/rmmap.java.html)
+
+1. One-by-one, follow the README setup instructions to run a service locally. Typically this requires the following:
+  * put any required resource information in the enviornment veriables setup script located in each repo in `{repo}/scripts/env-vars-setup`
+    * this may require you to know information like your DocumentDB connection string. See each repo's individual README.md for more info. 
+  * service dependencies:
+    * if you don't want to have to spin up a local instance of a service and you have a running deployment, you can swap out `{service}_WEBSERVICE_URL` with the DNS endpoint for the running service
+  * run the env-vars-setup script for your environment: `./env-vars-setup` or `env-vars-setup` for Windows
+  * run the service 
+    * Locally - use the instructions for your IDE in the README.md for your repo
+    * With Docker 
+
+
+## What to do when a deployment fails
+When starting a new deployment from the pcs-cli, you may see output showing one of the deployed resources fails. More information is available from portal.azure.com under Resource Groups > Your Resource Group > Deployments > Your Deployment > Operation Details.
+
+Check that you don't need to update some setting with your subscription (like too many IoT Hubs), delete the resource group with the failure, and try again.
+
+We are working on a solution to redeploy a single failed resource, stay tuned.
