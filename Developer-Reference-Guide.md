@@ -43,17 +43,27 @@ This article provides a list of frequently used tasks in the day-to-day developm
    ```
 
 ## Replace a running container with the latest images from PCS Dockerhub
-* These instructions are for pulling the latest from the default pcs dockerhub images, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
+* These instructions are for pulling the latest from the default pcs dockerhub images from https://hub.docker.com/r/azureiotpcs/, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 
 ### Basic
 1. SSH into your deployment's VM using the instructions above
 1. navigate to the app folder from the home directory: `cd /app`
-1. run the start.sh script from the terminal
+
+#### To update all containers
+1. run the update.sh script from the command line
+   ```
+   ./update.sh
+   ```
+      This will update and redeploy every service based on the latest images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/).
+
+
+#### To update all containers and environment variables
+1. run the start.sh script from the command line
    ```
    ./start.sh
    ```
 
-   This will reset all of the environment variables needed for your containers and redeploy the services based on the latest images in dockerhub. 
+   This will reset all of the environment variables needed for your containers and redeploy the services based on the latest images in dockerhub.
 
 ### Standard
 #### Prerequisites
