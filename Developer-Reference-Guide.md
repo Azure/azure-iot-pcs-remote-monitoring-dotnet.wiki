@@ -61,7 +61,6 @@ This article provides a list of frequently used tasks in the day-to-day developm
 1. [Install az](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli)
 1. [Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
 1. Access to the Subscription with your deployment
-1. ssh key for kubernetes 
 
 #### One-time setup to create a container service for Kubernetes
 1. `az login`
