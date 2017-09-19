@@ -8,4 +8,4 @@ Azure IoT Remote monitoring wiki
 * [Web services API guidelines](API-guidelines)
 * [Infrastructure](Infrastructure)
 * [API use cases](API-use-cases)
-* [Developer How To Guide](Developer-How-To-Guide)
+* [Developer Reference Guide](Developer-Reference-Guide)
