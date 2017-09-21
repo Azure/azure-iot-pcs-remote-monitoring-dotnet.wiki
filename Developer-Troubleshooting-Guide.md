@@ -4,7 +4,7 @@ If you are unable to find the solution to an issue here, please check out our [D
 
 # Contents
 * [What to do when a deployment fails](#what-to-do-when-a-deployment-fails)
-* [Not seeing any information on dashboard or functionality is broken](#not-seeing-any-information-on-dashboard-or-functionality-is-broken)
+* [How do I know if the app is running?](#how-do-i-know-if-the-app-is-running)
 * [View aggregated logs for deployed services](#view-aggregated-logs-for-deployed-services)
 * [View logs for a deployed service](#view-logs-for-a-deployed-service)
 * [Troubleshooting common errors](#troubleshooting-common-errors)
@@ -16,7 +16,9 @@ Check that you don't need to update some setting with your subscription (like to
 
 We are working on a solution to redeploy a single failed resource, stay tuned.
 
-## Not seeing any information on dashboard or functionality is broken...
+## How do I know if the app is running?
+Visit the URL for your deployment, https://{deployment-name}.azurewebsites.net/. You should see simulated telemetry flowing in the chart. Is you aren't seeing any telemetry, you can check the status of the application on the VM.
+
 #### List all running containers to check status of a service
 1. [SSH into the VM](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Reference-Guide#ssh-into-a-vm)
 1. use `docker ps -a`
@@ -46,12 +48,11 @@ d84d888d55e3        azureiotpcs/pcs-auth-dotnet                      "/bin/bash 
 ## View logs for a deployed service
 TODO
 
-## Troubleshooting common errors
-### How do I know if the app is running?
+## How do I know if telemetry is flowing?
 TODO
-### How do I know if telemetry is flowing?
+
+## How do I upgrade my map key so I see devices on a dynamic map?
 TODO
-### How do I upgrade my map key so I see devices on a dynamic map?
-TODO
-### How do I switch to a static map?
+
+## How do I switch to a static map?
 TODO
