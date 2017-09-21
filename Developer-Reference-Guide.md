@@ -35,9 +35,9 @@ This article provides a list of frequently used tasks in the day-to-day developm
 ## Start simulations from VM
 1. Sign into the vm with the instructions above
 1. navigate to the app folder from the home directory: `cd /app`
-1. run the simulation script from the terminal
+1. run the simulation script from the terminal (root access required)
    ```
-   ./simulate.sh
+   sudo ./simulate.sh
    ```
 
    This will create the default simulations with the following command
@@ -53,17 +53,17 @@ This article provides a list of frequently used tasks in the day-to-day developm
 1. navigate to the app folder from the home directory: `cd /app`
 
 #### To update all containers
-To update and redeploy every service based on the latest images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/), run the update.sh script from the command line
+To update and redeploy every service based on the latest images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/), run the update.sh script from the command line (root access required)
 ```
-./update.sh
+sudo ./update.sh
 ```
 
 #### To update all containers and environment variables
  To reset all of the environment variables needed for your containers and redeploy the services based on the latest images in dockerhub.
 
-run the start.sh script from the command line
+run the start.sh script from the command line (root access required)
 ```
-./start.sh
+sudo ./start.sh
 ```
 
 ### Standard
