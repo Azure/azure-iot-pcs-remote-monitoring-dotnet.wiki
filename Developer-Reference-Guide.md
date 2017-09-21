@@ -1,21 +1,26 @@
 This article provides a list of frequently used tasks in the day-to-day development process in the Remote monitoring solution. 
 
 For troubleshooting help to identify and resolve commonly encountered issues, please visit our [Developer Troubleshooting Guide](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Troubleshooting-Guide)
-
 # Contents
-* [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
+
+Managing Deployed Containers
 * [SSH into a VM](#ssh-into-a-vm)
+* [Disable authentication](#disable-authentication)
 * [Common Docker Commands](#common-docker-commands)
 * [Start simulations from VM](#start-simulations-from-vm)
-* [Pull the logs to a local machine for a container](#copy-container-logs)
-* [Disable authentication](#disable-authentication)
+
+Deployment
+* [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
 * [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
-* [View the Kubernetes Dashboard for Standard Deployments](#view-the-kubernetes-dashboard-for-standard-deployments)
-* [Running the PCS Web UI against deployed services](running-the-pcs-web-ui-against-deployed-services)
-* [Update a deployed container via manual copy](#update-a-deployed-container-via-manual-copy)
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
-* [Changing container names](changing-container-names)
+* [Update a deployed container via manual copy](#update-a-deployed-container-via-manual-copy)
+
+Local Development
+* [Running the PCS Web UI against deployed services](running-the-pcs-web-ui-against-deployed-services)
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
+
+Customization
+* [Changing container names](changing-container-names)
 * [Upgrade map key to see devices on a dynamic map](#upgrade-map-key-to-see-devices-on-a-dynamic-map)
 * [Switch to a static map](switch-to-a-static-map)
 
