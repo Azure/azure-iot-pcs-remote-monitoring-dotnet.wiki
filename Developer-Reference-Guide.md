@@ -11,7 +11,10 @@ This article provides a list of frequently used tasks in the day-to-day developm
 * [Changing container names](changing-container-names)
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
 * [What to do when a deployment fails](#what-to-do-when-a-deployment-fails)
-* [View logs for deployed services](#view-logs-for-deployed-services)
+* [View aggregated logs for deployed services](#view-aggregated-logs-for-deployed-services)
+* [View logs for a deployed service](#view-logs-for-a-deployed-service)
+* [Troubleshooting common errors](#troubleshooting-common-errors)
+* [Common Docker Commands](#common-docker-commands)
 
 ## Deploy a PCS from the command line
 1. Clone the pcs-cli repo
@@ -225,3 +228,17 @@ We are working on a solution to redeploy a single failed resource, stay tuned.
    ```
    sudo ./logs.sh
    ```
+## View logs for a deployed service
+TODO
+
+## Troubleshooting common errors
+### How do I know if the app is running?
+TODO
+### How do I know if telemetry is flowing?
+TODO
+### How do I upgrade my map key so I see devices on a dynamic map?
+TODO
+### How do I switch to a static map?
+TODO
+
+## Common Docker Commands
