@@ -11,7 +11,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
 * [View the Kubernetes Dashboard for Standard Deployments](#view-the-kubernetes-dashboard-for-standard-deployments)
 * [Running the PCS Web UI against deployed services](running-the-pcs-web-ui-against-deployed-services)
-* [Updating deployed containers](#updating-deployed-containers)
+* [Updating deployed container with manual copy](#updating-deployed-containers-with-manual-copy)
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 * [Changing container names](changing-container-names)
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
@@ -161,6 +161,20 @@ REACT_APP_BASE_SERVICE_URL={your-endpoint-url-from-pcs-cli}
 ```
 
 More info in the [README.MD for the pcs-remote-monitoring-webui](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/README.md)
+
+## Updating deployed container with manual copy
+If you would like to push your changes without creating a Docker Hub account you can follow these steps.\
+**Note**: all of the setup scripts on the VM reply on docker hub repositories, so you will need to manually start the service every time you wish to update.
+
+1. Generate a new docker image for your modified project
+1. cd {your-repo}/scripts/docker
+1. Build Docker image \
+   * Windows cmd prompt:`build`
+   * bash: `./build`
+1. Copy your docker image to your VM using SCP. ([more info on SCP to an Azure VM here](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/copy-files-to-linux-vm-using-scp))
+1. [SSH into the VM](#ssh-into-a-vm)
+1. start your new container using `docker run --name {name of container}`
+1. verify it is running with `docker ps -a`
 
 ## Deploying containers from custom docker-hub account
 In order to deploy your own changes to a pcs deployment, you will need to edit the build and deployment scripts in {repo}/scripts/docker to upload the containers to a docker-hub account
