@@ -7,6 +7,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [SSH into a VM](#ssh-into-a-vm)
 * [Common Docker Commands](#common-docker-commands)
 * [Start simulations from VM](#start-simulations-from-vm)
+* [Copy logs local for a container](#copy-container-logs)
 * [Disable authentication](#disable-authentication)
 * [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
 * [View the Kubernetes Dashboard for Standard Deployments](#view-the-kubernetes-dashboard-for-standard-deployments)
@@ -84,6 +85,17 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
    ```
    POST https://localhost/devicesimulation/v1/simulations?template=default
    ```
+## Pull the logs to a local machine for a container
+1. Open a bash terminal.
+1. SSH into the VM using the instructions above in "SSH into a VM".
+1. Find your container name or id with docker ps.
+1. Write the logs for a container to disk:
+```docker logs <containerid> >& simlog.log```
+1. Ensure the log data is present:
+```sudo nano container.log```
+1. Open a second bash terminal on your local machine.
+1. Copy the file local:
+```scp <username>@<vm ip>:container.log c:/temp/container.log```
 
 ## Disable authentication
 In order to test HTTP requests from tools like [Postman](https://www.getpostman.com/) you will need to disable authentication in the application.
