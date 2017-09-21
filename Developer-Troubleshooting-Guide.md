@@ -38,18 +38,24 @@ d84d888d55e3        azureiotpcs/pcs-auth-dotnet                      "/bin/bash 
 ```
 
 
-## View logs for deployed services
-1. Sign into the vm with the instructions above
+## View aggregated logs for deployed services
+1. [SSH into the VM](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Reference-Guide#ssh-into-a-vm)
 1. navigate to the app folder from the home directory: `cd /app`
 1. run the logs script from the terminal (root access required)
    ```
    sudo ./logs.sh
    ```
 ## View logs for a deployed service
-TODO
+### Basic
+1. [SSH into the VM](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Reference-Guide#ssh-into-a-vm)
+1. List all containers with `docker ps -a`
+1. Get the logs for a running container
+`docker logs {Container ID}` or `docker logs --tail 100 {Container ID}` (lists last 100 lines of log file)
 
 ## How do I know if telemetry is flowing?
-TODO
+If telemetry is flowing, you should see the telemetry on the dashboard page. If you aren't seeing any telemetry, you can try the following steps.
+1. Check the logs in telemetry service on the VM, see [View logs for a deployed service](#view-logs-for-a-deployed-service)
+1. Disable auth and send sample requests via Postman. 
 
 ## How do I upgrade my map key so I see devices on a dynamic map?
 TODO
