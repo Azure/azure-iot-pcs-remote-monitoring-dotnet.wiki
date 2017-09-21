@@ -5,3 +5,5 @@
   * [Data model](Data-Model)
 * [Web services API guidelines](API-guidelines)
 * [API use cases](API-use-cases)
+* [Developer Reference Guide](Developer-Reference-Guide)
+* [Developer Troubleshooting Guide](Developer-Troubleshooting-Guide)
