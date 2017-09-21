@@ -67,7 +67,7 @@ d84d888d55e3        azureiotpcs/pcs-auth-dotnet                      "/bin/bash 
 Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
 
 #### Stop a running container
-docker stop {container-id}
+`docker stop {container-id}`
 
 ## Start simulations from VM
 1. Sign into the vm with the instructions above
