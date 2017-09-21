@@ -72,7 +72,7 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
 
 ## Start simulations from VM
 1. Sign into the vm with the instructions above
-1. navigate to the app folder from the /home directory: `cd /app/`
+1. navigate to the app folder from the root directory: `cd /app/`
 1. run the simulation script from the terminal (root access required)
    ```
    sudo ./simulate.sh
@@ -87,14 +87,19 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
 In order to test HTTP requests from tools like [Postman](https://www.getpostman.com/) you will need to disable authentication on the application.
 
 1. Open a console and SSH into your Azure VM (“ssh {user}@{host}”), your password is the one chosen during deployment. You can also find the VM connection information in the Azure Portal at portal.azure.com > Resource Groups > Select Resource Group for your PCS > Select Virtual Machine > Connect.
-
+1. run `sudo nano /app/webui-config.js` to edit the webui config file
+1. change `authEnabled: true,` to `authEnabled: false,`
+1. press CTRL+X, then press Y to save and exit from the editor
+1. run `sudo nano /app/start.sh` to edit the startup script and add export PCS_AUTH_REQUIRED="false" just after the first line.
+1. press CTRL+X, then press Y to save and exit from the editor
+1. restart the service by running `sudo ./app/start.sh`
 
 ## Replace a running container with the latest images from PCS Dockerhub
 * These instructions are for pulling the latest from the default pcs dockerhub images from https://hub.docker.com/r/azureiotpcs/, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 
 ### Basic
 1. SSH into your deployment's VM using the instructions above
-1. navigate to the app folder from the /home directory: `cd /app`
+1. navigate to the app folder from the root directory: `cd /app`
 
 #### To update all containers
 To update and redeploy every service based on the latest images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/), run the update.sh script from the command line (root access required)
