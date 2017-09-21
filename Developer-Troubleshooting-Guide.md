@@ -7,7 +7,9 @@ If you are unable to find the solution to an issue here, please check out our [D
 * [How do I know if the app is running?](#how-do-i-know-if-the-app-is-running)
 * [View aggregated logs for deployed services](#view-aggregated-logs-for-deployed-services)
 * [View logs for a deployed service](#view-logs-for-a-deployed-service)
-* [Troubleshooting common errors](#troubleshooting-common-errors)
+* [How do I know if telemetry is flowing?](#how-do-i-know-if-telemetry-is-flowing)
+* [How do I upgrade my map key so I see devices on a dynamic map?](how-do-i-upgrade-my-map-key-so-I-see-devices-on-a-dynamic-map)
+* [How do I switch to a static map?](how-do-i-switch-to-a-static-map)
 
 ## What to do when a deployment fails
 When starting a new deployment from the pcs-cli, you may see output showing one of the deployed resources fails. More information is available from portal.azure.com under Resource Groups > Your Resource Group > Deployments > Your Deployment > Operation Details.
@@ -36,7 +38,6 @@ d96b506acf7a        azureiotpcs/pcs-config-dotnet:latest             "/bin/bash 
 d84d888d55e3        azureiotpcs/pcs-auth-dotnet                      "/bin/bash /app/ru..."   13 minutes ago      Up 13 minutes                                                  app_auth_1
 67dbea599512        azureiotpcs/iothub-manager-dotnet                "/bin/bash /app/ru..."   14 minutes ago      Up 14 minutes                                                  app_iothubmanager_1
 ```
-
 
 ## View aggregated logs for deployed services
 1. [SSH into the VM](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Reference-Guide#ssh-into-a-vm)
