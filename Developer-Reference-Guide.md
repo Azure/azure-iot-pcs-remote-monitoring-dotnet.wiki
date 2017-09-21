@@ -87,9 +87,9 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
 In order to test HTTP requests from tools like [Postman](https://www.getpostman.com/) you will need to disable authentication in the application.
 
 1. Open a console and SSH into your Azure VM (`ssh {user}@{host}`) using the password chosen during deployment. 
-  - You can also find the VM connection information in the Azure Portal at\
-    *portal.azure.com > Resource Groups > Select 
-    Resource Group for your PCS > Select Virtual Machine > Connect*
+   * You can also find the VM connection information in the Azure Portal at\
+     *portal.azure.com > Resource Groups > Select 
+     Resource Group for your PCS > Select Virtual Machine > Connect*
 
 1. run `sudo nano /app/webui-config.js` to edit the webui config file
 1. change `authEnabled: true,` to `authEnabled: false,`
