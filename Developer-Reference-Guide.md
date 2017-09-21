@@ -11,6 +11,7 @@ This article provides a list of frequently used tasks in the day-to-day developm
 * [Changing container names](changing-container-names)
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
 * [What to do when a deployment fails](#what-to-do-when-a-deployment-fails)
+* [View logs for deployed services](#view-logs-for-deployed-services)
 
 ## Deploy a PCS from the command line
 1. Clone the pcs-cli repo
@@ -185,6 +186,16 @@ If you would like to change the name of your containers, you will need to modify
 After you have renamed the containter in the pcs-cli, you will need to redeploy with the pcs-cli
 
 ## Running all PCS microservices locally
+### Running services with Docker
+1. Clone the [pcs-webui project](https://github.com/Azure/pcs-remote-monitoring-webui)
+1. `cd pcs-remote-monitoring-webui-scripts-localhost`
+1. Install [nginx](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)
+1. Configure the environment variables used in docker-compose.yml
+1. Start the React application with `npm start`
+1. Run the start script: `./start.sh`
+1. Visit http://127.0.0.1:9000
+
+### Running services locally
 1. Clone all of the repositories in this clickable map:
 [.NET Repo Map](https://azure.github.io/reverse-proxy-dotnet/temp/rmmap.dotnet.html)
 [Java Repo Map](https://azure.github.io/reverse-proxy-dotnet/temp/rmmap.java.html)
@@ -206,3 +217,11 @@ When starting a new deployment from the pcs-cli, you may see output showing one 
 Check that you don't need to update some setting with your subscription (like too many IoT Hubs), delete the resource group with the failure, and try again.
 
 We are working on a solution to redeploy a single failed resource, stay tuned.
+
+## View logs for deployed services
+1. Sign into the vm with the instructions above
+1. navigate to the app folder from the home directory: `cd /app`
+1. run the logs script from the terminal (root access required)
+   ```
+   sudo ./logs.sh
+   ```
