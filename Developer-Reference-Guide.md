@@ -94,7 +94,7 @@ In order to test HTTP requests from tools like [Postman](https://www.getpostman.
 1. run `sudo nano /app/webui-config.js` to edit the webui config file
 1. change `authEnabled: true,` to `authEnabled: false,`
 1. press CTRL+X, then press Y to save and exit from the editor
-1. run `sudo nano /app/start.sh` to edit the startup script and add export PCS_AUTH_REQUIRED="false" just after the first line.
+1. run `sudo nano /app/start.sh` to edit the startup script and add `export PCS_AUTH_REQUIRED="false"` just after the first line.
 1. press CTRL+X, then press Y to save and exit from the editor
 1. restart the service by running `sudo ./app/start.sh`
 
