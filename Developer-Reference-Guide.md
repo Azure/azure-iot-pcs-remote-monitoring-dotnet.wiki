@@ -8,6 +8,7 @@ Managing Deployed Containers
 * [Disable authentication](#disable-authentication)
 * [Common Docker Commands](#common-docker-commands)
 * [Start simulations from VM](#start-simulations-from-vm)
+* [Pull the logs to a local machine for a container](#pull-the-logs-to-a-local-machine-for-a-container)
 
 Deployment
 * [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
@@ -16,21 +17,16 @@ Deployment
 * [Update a deployed container via manual copy](#update-a-deployed-container-via-manual-copy)
 
 Local Development
-* [Running the PCS Web UI against deployed services](running-the-pcs-web-ui-against-deployed-services)
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
+* [Running the PCS Web UI against deployed services](#running-the-pcs-web-ui-against-deployed-services)
 
 Customization
-* [Changing container names](changing-container-names)
+* [Changing container names](#changing-container-names)
 * [Upgrade map key to see devices on a dynamic map](#upgrade-map-key-to-see-devices-on-a-dynamic-map)
-* [Switch to a static map](switch-to-a-static-map)
+* [Switch to a static map](#switch-to-a-static-map)
 
-## Deploy a PCS from the command line
-1. Clone the pcs-cli repo
-   ```
-   git clone https://github.com/Azure/pcs-cli.git
-   ```
-1. Follow the instructions in the README.md for [How to use the CLI](https://github.com/Azure/pcs-cli#how-to-use-the-cli)
 
+# Managing Deployed Containers
 ## SSH into a VM
 **Prerequisites**
 * To SSH into a VM, need to know your VM sign in information from deployment
@@ -43,6 +39,21 @@ Customization
   ```
   ssh myusername@12.34.567.890
   ```
+
+## Disable authentication
+In order to test HTTP requests from tools like [Postman](https://www.getpostman.com/) you will need to disable authentication in the application.
+
+1. Open a console and SSH into your Azure VM (`ssh {user}@{host}`) using the password chosen during deployment. 
+   * You can also find the VM connection information in the Azure Portal at\
+     *portal.azure.com > Resource Groups > Select 
+     Resource Group for your PCS > Select Virtual Machine > Connect*
+
+1. run `sudo nano /app/webui-config.js` to edit the webui config file
+1. change `authEnabled: true,` to `authEnabled: false,`
+1. press CTRL+X, then press Y to save and exit from the editor
+1. run `sudo nano /app/start.sh` to edit the startup script and add `export PCS_AUTH_REQUIRED="false"` just after the first line.
+1. press CTRL+X, then press Y to save and exit from the editor
+1. restart the service by running `sudo ./app/start.sh`
 
 ## Common Docker Commands
 From the VM you can accomplish many common tasks with the following commands. For more information see the [Docker command line documentation](https://docs.docker.com/engine/reference/commandline/docker/)
@@ -93,7 +104,7 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
 ## Pull the logs to a local machine for a container
 1. Open a bash terminal.
 1. SSH into the VM using the instructions above in "SSH into a VM".
-1. Find your container name or id with docker ps.
+1. Find your container name or id with `docker ps`.
 1. Write the logs for a container to disk:
 ```docker logs <containerid> >& simlog.log```
 1. Ensure the log data is present:
@@ -102,20 +113,13 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
 1. Copy the file local:
 ```scp <username>@<vm ip>:container.log c:/temp/container.log```
 
-## Disable authentication
-In order to test HTTP requests from tools like [Postman](https://www.getpostman.com/) you will need to disable authentication in the application.
-
-1. Open a console and SSH into your Azure VM (`ssh {user}@{host}`) using the password chosen during deployment. 
-   * You can also find the VM connection information in the Azure Portal at\
-     *portal.azure.com > Resource Groups > Select 
-     Resource Group for your PCS > Select Virtual Machine > Connect*
-
-1. run `sudo nano /app/webui-config.js` to edit the webui config file
-1. change `authEnabled: true,` to `authEnabled: false,`
-1. press CTRL+X, then press Y to save and exit from the editor
-1. run `sudo nano /app/start.sh` to edit the startup script and add `export PCS_AUTH_REQUIRED="false"` just after the first line.
-1. press CTRL+X, then press Y to save and exit from the editor
-1. restart the service by running `sudo ./app/start.sh`
+# Deployment
+## Deploy a PCS from the command line
+1. Clone the pcs-cli repo
+   ```
+   git clone https://github.com/Azure/pcs-cli.git
+   ```
+1. Follow the instructions in the README.md for [How to use the CLI](https://github.com/Azure/pcs-cli#how-to-use-the-cli)
 
 ## Replace a running container with the latest images from PCS Dockerhub
 * These instructions are for pulling the latest from the default pcs dockerhub images from https://hub.docker.com/r/azureiotpcs/, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
@@ -187,29 +191,6 @@ web proxy for your cluster (it will start a local server at http://127.0.0.1:800
 
 `az acs kubernetes browse -g {myResourceGroupName} -n {myClusterName} --ssh-key-file {path to ssh file}`
 
-## Running the PCS Web UI against deployed services
-If you have your pcs up and running and would like to customize the UI, you can start implementing against deployed services by updating the endpoint listed in the [.env](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/.env) file.
-
-```
-REACT_APP_BASE_SERVICE_URL={your-endpoint-url-from-pcs-cli}
-```
-
-More info in the [README.MD for the pcs-remote-monitoring-webui](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/README.md)
-
-## Update a deployed container via manual copy
-If you would like to push your changes without creating a Docker Hub account you can follow these steps.\
-**Note**: all of the setup scripts on the VM reply on docker hub repositories, so you will need to manually start the service every time you wish to update.
-
-1. Generate a new docker image for your modified project
-1. cd {your-repo}/scripts/docker
-1. Build Docker image \
-   * Windows cmd prompt:`build`
-   * bash: `./build`
-1. Copy your docker image to your VM using SCP. ([more info on SCP to an Azure VM here](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/copy-files-to-linux-vm-using-scp))
-1. [SSH into the VM](#ssh-into-a-vm)
-1. start your new container using `docker run --name {name of container}`
-1. verify it is running with `docker ps -a`
-
 ## Deploying containers from custom docker-hub account
 In order to deploy your own changes to a pcs deployment, you will need to edit the build and deployment scripts in {repo}/scripts/docker to upload the containers to a docker-hub account
 
@@ -261,14 +242,31 @@ For each project that you have made changes to you will need to publish new Dock
 #### Follow the steps to update containers
 * [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
 
-## Changing container names
-If you would like to change the name of your containers, you will need to modify the name of the container in the pcs-cli files for:
-* all-in-one.yaml
-* the remotemonitoring/scripts/individual file for the container
-* ingress.yaml
-* deployment-configmap.yaml
+## Update a deployed container via manual copy
+If you would like to push your changes without creating a Docker Hub account you can follow these steps.\
+**Note**: all of the setup scripts on the VM reply on docker hub repositories, so you will need to manually start the service every time you wish to update.
 
-After you have renamed the containter in the pcs-cli, you will need to redeploy with the pcs-cli
+1. Generate a new docker image for your modified project
+1. cd {your-repo}/scripts/docker
+1. Build Docker image \
+   * Windows cmd prompt:`build`
+   * bash: `./build`
+1. Copy your docker image to your VM using SCP. ([more info on SCP to an Azure VM here](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/copy-files-to-linux-vm-using-scp))
+1. [SSH into the VM](#ssh-into-a-vm)
+1. start your new container using `docker run --name {name of container}`
+1. verify it is running with `docker ps -a`
+
+
+# Local Development
+
+## Running the PCS Web UI against deployed services
+If you have your pcs up and running and would like to customize the UI, you can start implementing against deployed services by updating the endpoint listed in the [.env](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/.env) file.
+
+```
+REACT_APP_BASE_SERVICE_URL={your-endpoint-url-from-pcs-cli}
+```
+
+More info in the [README.MD for the pcs-remote-monitoring-webui](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/README.md)
 
 ## Running all PCS microservices locally
 ### Running services with Docker
@@ -296,7 +294,16 @@ After you have renamed the containter in the pcs-cli, you will need to redeploy 
     * With Docker 
 
 
-# Solution Customization
+# Customization
+## Changing container names
+If you would like to change the name of your containers, you will need to modify the name of the container in the pcs-cli files for:
+* all-in-one.yaml
+* the remotemonitoring/scripts/individual file for the container
+* ingress.yaml
+* deployment-configmap.yaml
+
+After you have renamed the containter in the pcs-cli, you will need to redeploy with the pcs-cli
+
 ## Upgrade map key to see devices on a dynamic map
 
 ## Switch to a static map
