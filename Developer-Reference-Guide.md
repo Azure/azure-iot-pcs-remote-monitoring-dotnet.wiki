@@ -7,6 +7,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [SSH into a VM](#ssh-into-a-vm)
 * [Common Docker Commands](#common-docker-commands)
 * [Start simulations from VM](#start-simulations-from-vm)
+* [Disable authentication](#disable-authentication)
 * [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
 * [View the Kubernetes Dashboard for Standard Deployments](#view-the-kubernetes-dashboard-for-standard-deployments)
 * [Running the PCS Web UI against deployed services](running-the-pcs-web-ui-against-deployed-services)
