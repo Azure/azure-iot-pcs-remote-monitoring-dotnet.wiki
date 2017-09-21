@@ -1,10 +1,11 @@
-# Reference Guide
 This article provides a list of frequently used tasks in the day-to-day development process in the Remote monitoring solution. 
 
 For troubleshooting help to identify and resolve commonly encountered issues, please visit our [Developer Troubleshooting Guide](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Troubleshooting-Guide)
 
+# Contents
 * [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
 * [SSH into a VM](#ssh-into-a-vm)
+* [Common Docker Commands](#common-docker-commands)
 * [Start simulations from VM](#start-simulations-from-vm)
 * [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
 * [View the Kubernetes Dashboard for Standard Deployments](#view-the-kubernetes-dashboard-for-standard-deployments)
@@ -13,11 +14,6 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 * [Changing container names](changing-container-names)
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
-* [What to do when a deployment fails](#what-to-do-when-a-deployment-fails)
-* [View aggregated logs for deployed services](#view-aggregated-logs-for-deployed-services)
-* [View logs for a deployed service](#view-logs-for-a-deployed-service)
-* [Troubleshooting common errors](#troubleshooting-common-errors)
-* [Common Docker Commands](#common-docker-commands)
 
 ## Deploy a PCS from the command line
 1. Clone the pcs-cli repo
@@ -39,9 +35,43 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
   ssh myusername@12.34.567.890
   ```
 
+## Common Docker Commands
+From the VM you can accomplish many common tasks with the following commands. For more information see the [Docker command line documentation](https://docs.docker.com/engine/reference/commandline/docker/)
+
+#### List all images that are locally stored with the Docker engine
+`docker images`
+
+#### List all running containers to check status of a service
+`docker ps -a`
+
+*Example output:* 
+```
+CONTAINER ID        IMAGE                                            COMMAND                  CREATED             STATUS              PORTS                                      NAMES
+b84eeb26c07a        azureiotpcs/remote-monitoring-nginx:latest       "/bin/bash /app/ru..."   12 minutes ago      Up 12 minutes       0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp   app_reverseproxy_1
+c66af1abbafb        azureiotpcs/pcs-remote-monitoring-webui:latest   "/bin/sh /app/run.sh"    12 minutes ago      Up 12 minutes       80/tcp, 443/tcp                            app_webui_1
+8cb29cd3902d        azureiotpcs/telemetry-agent-dotnet:latest        "/bin/bash /app/ru..."   13 minutes ago      Up 13 minutes                                                  app_telemetryagent_1
+d96b506acf7a        azureiotpcs/pcs-config-dotnet:latest             "/bin/bash /app/ru..."   13 minutes ago      Up 13 minutes                                                  app_config_1
+6c6802aacd91        azureiotpcs/device-simulation-dotnet:latest      "/bin/bash /app/ru..."   13 minutes ago      Up 13 minutes                                                  app_devicesimulation_1
+47ec9f594920        azureiotpcs/telemetry-dotnet:latest              "/bin/bash /app/ru..."   13 minutes ago      Up 13 minutes                                                  app_telemetry_1
+3531b19916be        azureiotpcs/pcs-storage-adapter-dotnet:latest    "/bin/bash /app/ru..."   13 minutes ago      Up 13 minutes                                                  app_storageadapter_1
+d84d888d55e3        azureiotpcs/pcs-auth-dotnet                      "/bin/bash /app/ru..."   13 minutes ago      Up 13 minutes                                                  app_auth_1
+67dbea599512        azureiotpcs/iothub-manager-dotnet                "/bin/bash /app/ru..."   14 minutes ago      Up 14 minutes                                                  app_iothubmanager_1
+```
+
+#### Get the logs for a running container
+`docker logs {Container ID}` \
+`docker logs --tail 100 {Container ID}` (lists last 100 lines of log file)
+
+#### Pull the latest image from Docker Hub
+`docker pull {docker-hub-user}/{docker-hub-container}:latest` \
+Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
+
+#### Stop a running container
+docker stop {container-id}
+
 ## Start simulations from VM
 1. Sign into the vm with the instructions above
-1. navigate to the app folder from the home directory: `cd /app`
+1. navigate to the app folder from the /home directory: `cd /app/`
 1. run the simulation script from the terminal (root access required)
    ```
    sudo ./simulate.sh
@@ -57,7 +87,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 
 ### Basic
 1. SSH into your deployment's VM using the instructions above
-1. navigate to the app folder from the home directory: `cd /app`
+1. navigate to the app folder from the /home directory: `cd /app`
 
 #### To update all containers
 To update and redeploy every service based on the latest images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/), run the update.sh script from the command line (root access required)
@@ -215,33 +245,3 @@ After you have renamed the containter in the pcs-cli, you will need to redeploy 
   * run the service 
     * Locally - use the instructions for your IDE in the README.md for your repo
     * With Docker 
-
-
-## What to do when a deployment fails
-When starting a new deployment from the pcs-cli, you may see output showing one of the deployed resources fails. More information is available from portal.azure.com under Resource Groups > Your Resource Group > Deployments > Your Deployment > Operation Details.
-
-Check that you don't need to update some setting with your subscription (like too many IoT Hubs), delete the resource group with the failure, and try again.
-
-We are working on a solution to redeploy a single failed resource, stay tuned.
-
-## View logs for deployed services
-1. Sign into the vm with the instructions above
-1. navigate to the app folder from the home directory: `cd /app`
-1. run the logs script from the terminal (root access required)
-   ```
-   sudo ./logs.sh
-   ```
-## View logs for a deployed service
-TODO
-
-## Troubleshooting common errors
-### How do I know if the app is running?
-TODO
-### How do I know if telemetry is flowing?
-TODO
-### How do I upgrade my map key so I see devices on a dynamic map?
-TODO
-### How do I switch to a static map?
-TODO
-
-## Common Docker Commands
