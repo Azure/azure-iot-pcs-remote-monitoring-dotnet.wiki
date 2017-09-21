@@ -55,9 +55,3 @@ d84d888d55e3        azureiotpcs/pcs-auth-dotnet                      "/bin/bash 
 If telemetry is flowing, you should see the telemetry on the dashboard page. If you aren't seeing any telemetry, you can try the following steps.
 1. Check the logs for the telemetry service, and the telemetry agent service on the VM, see [View logs for a deployed service](#view-logs-for-a-deployed-service)
 1. Disable auth and send sample requests via Postman. 
-
-## How do I upgrade my map key so I see devices on a dynamic map?
-TODO
-
-## How do I switch to a static map?
-TODO
