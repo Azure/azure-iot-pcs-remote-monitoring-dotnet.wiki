@@ -83,6 +83,12 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
    POST https://localhost/devicesimulation/v1/simulations?template=default
    ```
 
+## Disable authentication
+In order to test HTTP requests from tools like [Postman](https://www.getpostman.com/) you will need to disable authentication on the application.
+
+1. Open a console and SSH into your Azure VM (“ssh {user}@{host}”), your password is the one chosen during deployment. You can also find the VM connection information in the Azure Portal at portal.azure.com > Resource Groups > Select Resource Group for your PCS > Select Virtual Machine > Connect.
+
+
 ## Replace a running container with the latest images from PCS Dockerhub
 * These instructions are for pulling the latest from the default pcs dockerhub images from https://hub.docker.com/r/azureiotpcs/, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 
