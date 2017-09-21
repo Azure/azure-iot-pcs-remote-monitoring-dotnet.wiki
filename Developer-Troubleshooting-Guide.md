@@ -2,6 +2,7 @@ Use this troubleshooting guide to help to identify and resolve commonly encounte
 
 If you are unable to find the solution to an issue here, please check out our [Developer Reference Guide](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Reference-Guide) or file an [issue](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/issues).
 
+# Contents
 * [What to do when a deployment fails](#what-to-do-when-a-deployment-fails)
 * [View aggregated logs for deployed services](#view-aggregated-logs-for-deployed-services)
 * [View logs for a deployed service](#view-logs-for-a-deployed-service)
