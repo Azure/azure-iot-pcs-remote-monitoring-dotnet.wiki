@@ -11,7 +11,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
 * [View the Kubernetes Dashboard for Standard Deployments](#view-the-kubernetes-dashboard-for-standard-deployments)
 * [Running the PCS Web UI against deployed services](running-the-pcs-web-ui-against-deployed-services)
-* [Updating deployed container with manual copy](#updating-deployed-containers-with-manual-copy)
+* [Update a deployed container via manual copy](#update-a-deployed-container-via-manual-copy)
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 * [Changing container names](changing-container-names)
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
@@ -162,7 +162,7 @@ REACT_APP_BASE_SERVICE_URL={your-endpoint-url-from-pcs-cli}
 
 More info in the [README.MD for the pcs-remote-monitoring-webui](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/README.md)
 
-## Updating deployed container with manual copy
+## Update a deployed container via manual copy
 If you would like to push your changes without creating a Docker Hub account you can follow these steps.\
 **Note**: all of the setup scripts on the VM reply on docker hub repositories, so you will need to manually start the service every time you wish to update.
 
