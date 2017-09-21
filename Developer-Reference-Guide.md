@@ -1,5 +1,8 @@
 # Reference Guide
 This article provides a list of frequently used tasks in the day-to-day development process in the Remote monitoring solution. 
+
+For troubleshooting help to identify and resolve commonly encountered issues, please visit our [Developer Troubleshooting Guide](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Troubleshooting-Guide)
+
 * [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
 * [SSH into a VM](#ssh-into-a-vm)
 * [Start simulations from VM](#start-simulations-from-vm)
