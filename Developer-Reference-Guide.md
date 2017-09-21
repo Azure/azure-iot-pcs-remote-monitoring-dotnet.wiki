@@ -7,7 +7,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [SSH into a VM](#ssh-into-a-vm)
 * [Common Docker Commands](#common-docker-commands)
 * [Start simulations from VM](#start-simulations-from-vm)
-* [Copy logs local for a container](#copy-container-logs)
+* [Pull the logs to a local machine for a container](#copy-container-logs)
 * [Disable authentication](#disable-authentication)
 * [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
 * [View the Kubernetes Dashboard for Standard Deployments](#view-the-kubernetes-dashboard-for-standard-deployments)
