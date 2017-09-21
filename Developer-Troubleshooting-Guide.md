@@ -4,6 +4,7 @@ If you are unable to find the solution to an issue here, please check out our [D
 
 # Contents
 * [What to do when a deployment fails](#what-to-do-when-a-deployment-fails)
+* [Not seeing any information on dashboard or functionality is broken](#not-seeing-any-information-on-dashboard-or-functionality-is-broken)
 * [View aggregated logs for deployed services](#view-aggregated-logs-for-deployed-services)
 * [View logs for a deployed service](#view-logs-for-a-deployed-service)
 * [Troubleshooting common errors](#troubleshooting-common-errors)
