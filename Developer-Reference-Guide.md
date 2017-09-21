@@ -15,6 +15,8 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 * [Changing container names](changing-container-names)
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
+* [Upgrade map key to see devices on a dynamic map](#upgrade-map-key-to-see-devices-on-a-dynamic-map)
+* [Switch to a static map](switch-to-a-static-map)
 
 ## Deploy a PCS from the command line
 1. Clone the pcs-cli repo
@@ -275,3 +277,9 @@ After you have renamed the containter in the pcs-cli, you will need to redeploy 
   * run the service 
     * Locally - use the instructions for your IDE in the README.md for your repo
     * With Docker 
+
+
+# Solution Customization
+## Upgrade map key to see devices on a dynamic map
+
+## Switch to a static map
