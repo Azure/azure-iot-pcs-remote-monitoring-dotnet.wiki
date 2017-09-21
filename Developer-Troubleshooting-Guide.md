@@ -1,0 +1,3 @@
+Use this troubleshooting guide to help to identify and resolve commonly encountered issues for Azure IoT Preconfigured Solutions development tasks.
+
+If you are unable to find the solution to an issue here, please check out our [Developer Reference Guide](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Reference-Guide) or file an [issue](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/issues).
