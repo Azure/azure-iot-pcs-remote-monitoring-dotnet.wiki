@@ -8,6 +8,7 @@ If you are unable to find the solution to an issue here, please check out our [D
 * [View aggregated logs for deployed services](#view-aggregated-logs-for-deployed-services)
 * [View logs for a deployed service](#view-logs-for-a-deployed-service)
 * [How do I know if telemetry is flowing?](#how-do-i-know-if-telemetry-is-flowing)
+* [Pull the logs to a local machine for a container](#pull-the-logs-to-a-local-machine-for-a-container)
 
 ## What to do when a deployment fails
 When starting a new deployment from the pcs-cli, you may see output showing one of the deployed resources fails. More information is available from portal.azure.com under Resource Groups > Your Resource Group > Deployments > Your Deployment > Operation Details.
@@ -51,7 +52,20 @@ d84d888d55e3        azureiotpcs/pcs-auth-dotnet                      "/bin/bash 
 1. Get the logs for a running container
 `docker logs {Container ID}` or `docker logs --tail 100 {Container ID}` (lists last 100 lines of log file)
 
+## Pull the logs to a local machine for a container
+1. Open a bash terminal.
+1. SSH into the VM using the instructions above in "SSH into a VM".
+1. Find your container name or id with `docker ps`.
+1. Write the logs for a container to disk:
+```docker logs <containerid> >& simlog.log```
+1. Ensure the log data is present:
+```sudo nano container.log```
+1. Open a second bash terminal on your local machine.
+1. Copy the file local:
+```scp <username>@<vm ip>:container.log c:/temp/container.log```
+
 ## How do I know if telemetry is flowing?
 If telemetry is flowing, you should see the telemetry on the dashboard page. If you aren't seeing any telemetry, you can try the following steps.
 1. Check the logs for the telemetry service, and the telemetry agent service on the VM, see [View logs for a deployed service](#view-logs-for-a-deployed-service)
 1. Disable auth and send sample requests via Postman. 
+
