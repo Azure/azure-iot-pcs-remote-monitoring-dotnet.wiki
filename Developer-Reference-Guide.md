@@ -262,8 +262,27 @@ If you would like to push your changes without creating a Docker Hub account you
 1. from vm, check to make sure `simulation.tar` exists with `ls`
 1. `docker load < simulation.tar`
 1. Find the new image id with `docker images`
-1. start your new container using `docker run <image-id>`
-1. verify it is running with `docker ps -a`
+1. Edit the docker-compose.yml file to replace the docker-hub image with your image ID
+    1. `sudo nano /app/docker-compose.yml`
+    1. modify the desired container with your container id
+    ```
+      devicesimulation:
+    image: <your-image-id-here>
+    depends_on:
+      - storageadapter
+    environment:
+      - PCS_IOTHUB_CONNSTRING
+      - PCS_STORAGEADAPTER_WEBSERVICE_URL=http://storageadapter:9022/v1
+      - PCS_AUTH_ISSUER
+      - PCS_AUTH_AUDIENCE
+      - PCS_AUTH_REQUIRED
+      - PCS_CORS_WHITELIST
+      - PCS_APPLICATION_SECRET
+    #volumes:
+    #  - ./sample-volume:/app/data:ro
+    ```
+1. run the start script to start the new container with the proper environment variables using the newly edited docker-compose.yml file. `./start.sh`
+1. verify your new image is running with `docker ps -a`
 
 # Local Development
 
