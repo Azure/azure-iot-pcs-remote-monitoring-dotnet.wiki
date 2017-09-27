@@ -252,11 +252,12 @@ If you would like to push your changes without creating a Docker Hub account you
    * Windows cmd prompt:`build`
    * bash: `./build`
 1. Copy your docker image to your VM using SCP. ([more info on SCP to an Azure VM here](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/copy-files-to-linux-vm-using-scp))
-```
-docker images <--- get image id
-docker save <image-id> > <path-to-output-file>/savedImage.tar
-scp savedImage.tar <vm-username>@<vm-ip>:savedImage.tar
-```
+    1. Get image id with `docker images`
+    1.
+    ```
+    docker save <image-id> > <path-to-output-file>/savedImage.tar
+    scp savedImage.tar <vm-username>@<vm-ip>:savedImage.tar
+    ```
 1. [SSH into the VM](#ssh-into-a-vm)
 1. from vm, check to make sure `simulation.tar` exists with `ls`
 1. `docker load < simulation.tar`
