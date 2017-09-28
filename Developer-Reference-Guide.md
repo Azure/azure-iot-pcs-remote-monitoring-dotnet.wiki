@@ -3,6 +3,9 @@ This article provides a list of frequently used tasks in the day-to-day developm
 For troubleshooting help to identify and resolve commonly encountered issues, please visit our [Developer Troubleshooting Guide](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Developer-Troubleshooting-Guide)
 # Contents
 
+**Managing a Solution**
+* [Add a user to a solution](#Add-a-user-to-a-solution)
+
 **Managing Deployed Containers**
 * [SSH into a VM](#ssh-into-a-vm)
 * [Disable authentication](#disable-authentication)
@@ -25,6 +28,12 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [Upgrade map key to see devices on a dynamic map](#upgrade-map-key-to-see-devices-on-a-dynamic-map)
 * [Switch to a static map](#switch-to-a-static-map)
 
+
+# Managing a Solution
+## Add a user to a solution
+In order to allow accounts that are not part of your subscription to have access, you must give them access through the Azure portal. 
+
+1. TODO
 
 # Managing Deployed Containers
 ## SSH into a VM
