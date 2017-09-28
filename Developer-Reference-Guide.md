@@ -4,7 +4,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 # Contents
 
 **Managing a Solution**
-* [Add a user to a solution](#Add-a-user-to-a-solution)
+* [Add a user to a solution](#add-a-user-to-a-solution)
 
 **Managing Deployed Containers**
 * [SSH into a VM](#ssh-into-a-vm)
