@@ -67,6 +67,9 @@ In order to test HTTP requests from tools like [Postman](https://www.getpostman.
 ## Common Docker Commands
 From the VM you can accomplish many common tasks with the following commands. For more information see the [Docker command line documentation](https://docs.docker.com/engine/reference/commandline/docker/)
 
+**Pre-requisites**
+* [SSH into a VM](#ssh-into-a-vm)
+
 #### List all images that are locally stored with the Docker engine
 `docker images`
 
