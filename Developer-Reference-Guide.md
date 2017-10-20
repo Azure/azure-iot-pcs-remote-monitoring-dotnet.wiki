@@ -38,7 +38,12 @@ In order to allow accounts that are not part of your subscription to have access
 
 ## Connect a physical device
 
-1. TODO
+1. From the dashboard go to Devices > Provision
+1. Enter your deviceid prefix
+1. Select your options for authentication
+1. Select provision
+1. You should see your device appear in the devices list. 
+1. From portal.azure.com you can see further information about your device from your Resource Group > IoT Hub > Devices
 
 # Managing Deployed Containers
 ## SSH into a VM
