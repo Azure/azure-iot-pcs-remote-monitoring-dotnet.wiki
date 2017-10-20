@@ -5,6 +5,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 
 **Managing a Solution**
 * [Add a user to a solution](#add-a-user-to-a-solution)
+* [Connect a physical device](#connect-a-physical-device)
 
 **Managing Deployed Containers**
 * [SSH into a VM](#ssh-into-a-vm)
@@ -32,6 +33,10 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 # Managing a Solution
 ## Add a user to a solution
 In order to allow accounts that are not part of your subscription to have access, you must give them access through the Azure portal. 
+
+1. TODO
+
+## Connect a physical device
 
 1. TODO
 
