@@ -333,7 +333,7 @@ More info in the [README.MD for the pcs-remote-monitoring-webui](https://github.
 [Java Repo Map](https://azure.github.io/reverse-proxy-dotnet/temp/rmmap.java.html)
 
 1. One-by-one, follow the README setup instructions to run a service locally. Typically this requires the following:
-  * put any required resource information in the enviornment veriables setup script located in each repo in `{repo}/scripts/env-vars-setup`
+  * put any required resource information in the enviornment variables setup script located in each repo in `{repo}/scripts/env-vars-setup`
     * this may require you to know information like your DocumentDB connection string. See each repo's individual README.md for more info. 
   * service dependencies:
     * if you don't want to have to spin up a local instance of a service and you have a running deployment, you can swap out `{service}_WEBSERVICE_URL` with the DNS endpoint for the running service
