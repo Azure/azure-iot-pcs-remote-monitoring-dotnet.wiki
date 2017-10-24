@@ -307,6 +307,8 @@ If you would like to push your changes without creating a Docker Hub account you
 1. verify your new image is running with `docker ps -a`
 
 # Local Development
+## Prerequisites
+- install [Docker](https://www.docker.com/community-edition/)
 
 ## Running the PCS Web UI against deployed services
 If you have your pcs up and running and would like to customize the UI, you can start implementing against deployed services by updating the endpoint listed in the [.env](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/.env) file.
