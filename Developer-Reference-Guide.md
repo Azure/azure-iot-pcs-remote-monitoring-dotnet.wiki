@@ -20,7 +20,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 * [Update a deployed container via manual copy](#update-a-deployed-container-via-manual-copy)
 
-**Local Development**
+**[Local Development](#local-development)**
 * [Running all PCS microservices locally](#running-all-pcs-microservices-locally)
 * [Running the PCS Web UI against deployed services](#running-the-pcs-web-ui-against-deployed-services)
 
