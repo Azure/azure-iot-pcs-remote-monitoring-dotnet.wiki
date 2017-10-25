@@ -150,14 +150,28 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
 1. SSH into your deployment's VM using the instructions above
 1. navigate to the app folder from the root directory: `cd /app`
 
-#### To update all containers
-To update and redeploy every service based on the latest images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/), run the update.sh script from the command line (root access required)
-```
-sudo ./update.sh
-```
+#### To update all containers to the most recent 'testing' builds
+To update and redeploy every service based on the 'testing' container images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/), do the following:
+1. SSH into the machine from a bash prompt.
+2. Change to the /app directory:
+'''cd /app'''
+2. Edit the docker-compose.yml file:
+'''sudo nano docker-compose.yml'''
+3. Change your containers to use the :testing tag, e.g.
+'''
+services:
+  reverseproxy:
+    image: azureiotpcs/remote-monitoring-nginx:testing
+...
+  webui:
+    image: azureiotpcs/pcs-remote-monitoring-webui:testing
+...
+  auth:
+    image: azureiotpcs/pcs-auth-dotnet:testing
+'''
 
 #### To update all containers and environment variables
- To reset all of the environment variables needed for your containers and redeploy the services based on the latest images in dockerhub.
+ To reset all of the environment variables needed for your containers and redeploy the services based on the images specified in dockerhub (defined in your docker-compose.yml file).
 
 run the start.sh script from the command line (root access required)
 ```
@@ -244,7 +258,7 @@ In every repository there is a /scripts/docker folder with scripts to build, run
        * docker-compose.yml
    
 #### Generate new Docker images and push to Docker Hub
-For each project that you have made changes to you will need to publish new Docker images to Docker Hub.
+For each project that you have made changes to you will need to publish new Docker images to Docker Hub using your docker-hub account.
 1. cd {your-repo}/scripts/docker
 1. Build Docker image \
    * Windows cmd prompt:`build`
