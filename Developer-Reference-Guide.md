@@ -16,7 +16,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 
 **Deployment**
 * [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
-* [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
+* [Replace a running container with the testing images from PCS Dockerhub](#replace-a-running-container-with-the-testing-images-from-pcs-dockerhub)
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 * [Update a deployed container via manual copy](#update-a-deployed-container-via-manual-copy)
 
@@ -143,7 +143,7 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
    ```
 1. Follow the instructions in the README.md for [How to use the CLI](https://github.com/Azure/pcs-cli#how-to-use-the-cli)
 
-## Replace a running container with the latest images from PCS Dockerhub
+## Replace a running container with the testing images from PCS Dockerhub
 * These instructions are for pulling the latest from the default pcs dockerhub images from https://hub.docker.com/r/azureiotpcs/, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 
 ### Basic
@@ -275,8 +275,8 @@ For each project that you have made changes to you will need to publish new Dock
   - For example in [iothub-manager.yaml](https://github.com/Azure/pcs-cli/blob/master/remotemonitoring/scripts/individual/iothub-manager.yaml), modify the following line to your own Docker Hub image repo
   - `image: azureiotpcs/iothub-manager-dotnet:latest` -> `image: {your-docker-hub-username/{your-docker-hub-repo}:latest`
 
-#### Follow the steps to update containers
-* [Replace a running container with the latest images from PCS Dockerhub](#replace-a-running-container-with-the-latest-images-from-pcs-dockerhub)
+#### Follow these steps to update containers
+* [Replace a running container with the testing images from PCS Dockerhub](#replace-a-running-container-with-the-testing-images-from-pcs-dockerhub)
 
 ## Update a deployed container via manual copy
 If you would like to push your changes without creating a Docker Hub account you can follow these steps.\
