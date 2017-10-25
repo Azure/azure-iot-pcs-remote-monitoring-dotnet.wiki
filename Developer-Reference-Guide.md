@@ -144,20 +144,16 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
 1. Follow the instructions in the README.md for [How to use the CLI](https://github.com/Azure/pcs-cli#how-to-use-the-cli)
 
 ## Replace a running container with the testing images from PCS Dockerhub
-* These instructions are for pulling the latest from the default pcs dockerhub images from https://hub.docker.com/r/azureiotpcs/, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
+These instructions are for pulling the testing images (the images in development) from the PCS Docker Hub repository from https://hub.docker.com/r/azureiotpcs/, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 
-### Basic
+### Basic Deployments
 1. SSH into your deployment's VM using the instructions above
 1. navigate to the app folder from the root directory: `cd /app`
-
-#### To update all containers to the most recent 'testing' builds
-To update and redeploy every service based on the 'testing' container images in [Dockerhub](https://hub.docker.com/r/azureiotpcs/), do the following:
-1. SSH into the machine from a bash prompt.
-2. Change to the /app directory:
+1. Change to the /app directory:
 '''cd /app'''
-2. Edit the docker-compose.yml file:
+1. Edit the docker-compose.yml file:
 '''sudo nano docker-compose.yml'''
-3. Change your containers to use the :testing tag, e.g.
+1. Change your containers to use the :testing tag, e.g.
 '''
 services:
   reverseproxy:
@@ -169,6 +165,9 @@ services:
   auth:
     image: azureiotpcs/pcs-auth-dotnet:testing
 '''
+1. Save the file.
+1. Execute the start.sh command.
+'''sudo ./start.sh'''
 
 #### To update all containers and environment variables
  To reset all of the environment variables needed for your containers and redeploy the services based on the images specified in dockerhub (defined in your docker-compose.yml file).
