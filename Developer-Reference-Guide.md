@@ -16,7 +16,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 
 **Deployment**
 * [Deploy a PCS from the command line](#deploy-a-pcs-from-the-command-line)
-* [Replace a running container with the testing images from PCS Dockerhub](#replace-a-running-container-with-the-testing-images-from-pcs-dockerhub)
+* [Replace a running container with the testing images from PCS Docker Hub](#replace-a-running-container-with-the-testing-images-from-pcs-docker-hub)
 * [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 * [Update a deployed container via manual copy](#update-a-deployed-container-via-manual-copy)
 
@@ -146,18 +146,22 @@ Ex: `docker pull azureiotpcs/iothub-manager-dotnet:latest`
    ```
 1. Follow the instructions in the README.md for [How to use the CLI](https://github.com/Azure/pcs-cli#how-to-use-the-cli)
 
-## Replace a running container with the testing images from PCS Dockerhub
+## Replace a running container with the testing images from PCS Docker Hub
 These instructions are for pulling the testing images (the images in development) from the PCS Docker Hub repository from https://hub.docker.com/r/azureiotpcs/, to add your own images, please see [Deploying containers from custom docker-hub account](#deploying-containers-from-custom-docker-hub-account)
 
 ### Basic Deployments
 1. SSH into your deployment's VM using the instructions above
 1. navigate to the app folder from the root directory: `cd /app`
 1. Change to the /app directory:
-'''cd /app'''
+    ```
+    cd /app
+    ```
 1. Edit the docker-compose.yml file:
-'''sudo nano docker-compose.yml'''
+    ```
+    sudo nano docker-compose.yml
+    ```
 1. Change your containers to use the :testing tag, e.g.
-'''
+    ```
 services:
   reverseproxy:
     image: azureiotpcs/remote-monitoring-nginx:testing
@@ -167,10 +171,10 @@ services:
 ...
   auth:
     image: azureiotpcs/pcs-auth-dotnet:testing
-'''
+    ```
 1. Save the file.
 1. Execute the start.sh command.
-'''sudo ./start.sh'''
+    ```sudo ./start.sh```
 
 #### To update all containers and environment variables
  To reset all of the environment variables needed for your containers and redeploy the services based on the images specified in dockerhub (defined in your docker-compose.yml file).
@@ -278,7 +282,7 @@ For each project that you have made changes to you will need to publish new Dock
   - `image: azureiotpcs/iothub-manager-dotnet:latest` -> `image: {your-docker-hub-username/{your-docker-hub-repo}:latest`
 
 #### Follow these steps to update containers
-* [Replace a running container with the testing images from PCS Dockerhub](#replace-a-running-container-with-the-testing-images-from-pcs-dockerhub)
+* [Replace a running container with the testing images from PCS Docker Hub](#replace-a-running-container-with-the-testing-images-from-pcs-docker-hub)
 
 ## Update a deployed container via manual copy
 If you would like to push your changes without creating a Docker Hub account you can follow these steps.\
