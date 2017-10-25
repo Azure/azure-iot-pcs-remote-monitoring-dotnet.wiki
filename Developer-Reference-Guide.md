@@ -172,7 +172,7 @@ These instructions are for pulling the testing images (the images in development
       auth:
         image: azureiotpcs/pcs-auth-dotnet:testing
     ```
-1. Save the file.
+1. Save the file: Ctrl-X, Ctrl-Y
 1. Execute the start.sh command.
     ```sudo ./start.sh```
 
