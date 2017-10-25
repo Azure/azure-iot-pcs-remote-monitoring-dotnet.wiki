@@ -180,9 +180,9 @@ These instructions are for pulling the testing images (the images in development
  To reset all of the environment variables needed for your containers and redeploy the services based on the images specified in dockerhub (defined in your docker-compose.yml file).
 
 run the start.sh script from the command line (root access required)
-```
-sudo ./start.sh
-```
+    ```
+    sudo ./start.sh
+    ```
 
 ### Standard
 #### Prerequisites
@@ -323,7 +323,10 @@ If you would like to push your changes without creating a Docker Hub account you
     #volumes:
     #  - ./sample-volume:/app/data:ro
     ```
-1. run the start script to start the new container with the proper environment variables using the newly edited docker-compose.yml file. `./start.sh`
+1. run the start script to start the new container with the proper environment variables using the newly edited docker-compose.yml file. 
+    ```
+    ./start.sh
+    ```
 1. verify your new image is running with `docker ps -a`
 
 # Local Development
