@@ -162,15 +162,15 @@ These instructions are for pulling the testing images (the images in development
     ```
 1. Change your containers to use the :testing tag, e.g.
     ```
-services:
-  reverseproxy:
-    image: azureiotpcs/remote-monitoring-nginx:testing
-...
-  webui:
-    image: azureiotpcs/pcs-remote-monitoring-webui:testing
-...
-  auth:
-    image: azureiotpcs/pcs-auth-dotnet:testing
+    services:
+      reverseproxy:
+        image: azureiotpcs/remote-monitoring-nginx:testing
+    ...
+      webui:
+        image: azureiotpcs/pcs-remote-monitoring-webui:testing
+    ...
+      auth:
+        image: azureiotpcs/pcs-auth-dotnet:testing
     ```
 1. Save the file.
 1. Execute the start.sh command.
