@@ -43,7 +43,10 @@ In order to allow accounts that are not part of your subscription to have access
 1. Select your options for authentication
 1. Select provision
 1. You should see your device appear in the devices list. 
-1. From portal.azure.com you can see further information about your device from your Resource Group > IoT Hub > Devices
+1. Go to your IoTHub in portal.azure.com under *Resource Group > IoT Hub > Devices*
+1. Find your newly created device in the hub
+1. Find the device connection string and use to provision your physical device
+1. Once you device is connected you should see telemetry flowing in your solution dashboard
 
 # Managing Deployed Containers
 ## SSH into a VM
