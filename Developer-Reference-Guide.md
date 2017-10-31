@@ -29,6 +29,8 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [Upgrade map key to see devices on a dynamic map](#upgrade-map-key-to-see-devices-on-a-dynamic-map)
 * [Switch to a static map](#switch-to-a-static-map)
 
+For other customization options, please read the [Customize the solution](https://docs.microsoft.com/en-us/azure/iot-suite/iot-suite-remote-monitoring-customize) tutorial on docs.microsoft.com
+
 
 # Managing a Solution
 ## Add a user to a solution
@@ -38,15 +40,7 @@ In order to allow accounts that are not part of your subscription to have access
 
 ## Connect a physical device
 
-1. From the dashboard go to Devices > Provision
-1. Enter your deviceid prefix
-1. Select your options for authentication
-1. Select provision
-1. You should see your device appear in the devices list. 
-1. Go to your IoTHub in portal.azure.com under *Resource Group > IoT Hub > Devices*
-1. Find your newly created device in the hub
-1. Find the device connection string and use to provision your physical device
-1. Once you device is connected you should see telemetry flowing in your solution dashboard
+For detailed instructions on how to connect a physical devices, please read the [Connect physical device](https://docs.microsoft.com/en-us/azure/iot-suite/iot-suite-connecting-devices) tutorial on docs.microsoft.com
 
 # Managing Deployed Containers
 ## SSH into a VM
