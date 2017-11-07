@@ -338,20 +338,12 @@ More info in the [README.MD for the pcs-remote-monitoring-webui](https://github.
 
 ## Running all PCS microservices locally
 ### Running services with Docker
-1. Clone the [pcs-webui project](https://github.com/Azure/pcs-remote-monitoring-webui)
-1. `cd pcs-remote-monitoring-webui-scripts-localhost`
-1. Install [nginx](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)
-1. Configure the environment variables used in docker-compose.yml
-1. Start the React application with `npm start`
-1. Run the start script: `./start.sh`
-1. Visit http://127.0.0.1:9000
+Please see the detailed instructions for local setup at [Running the Remote Monitoring Solution Locally](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Running-the-Remote-Monitoring-Solution-Locally#prerequisites)
 
 ### Running services locally
-1. Clone all of the repositories in this clickable map:
-[.NET Repo Map](https://azure.github.io/reverse-proxy-dotnet/temp/rmmap.dotnet.html)
-[Java Repo Map](https://azure.github.io/reverse-proxy-dotnet/temp/rmmap.java.html)
+1. Follow the [Local Development Environment Setup Guide](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Running-the-Remote-Monitoring-Solution-Locally#local-development-environment-setup)
 
-1. One-by-one, follow the README setup instructions to run a service locally. Typically this requires the following:
+1. For the repos you are interested in running in an IDE locally, follow the README setup instructions for each microservice. Typically this requires the following:
   * put any required resource information in the enviornment variables setup script located in each repo in `{repo}/scripts/env-vars-setup`
     * this may require you to know information like your DocumentDB connection string. See each repo's individual README.md for more info. 
   * service dependencies:
