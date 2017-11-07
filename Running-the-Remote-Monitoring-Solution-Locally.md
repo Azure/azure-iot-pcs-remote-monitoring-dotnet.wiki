@@ -1,4 +1,13 @@
-# Running the Remote Monitoring Solution Locally
+# Running PCS Locally
+
+## Contents
+1. [Prerequisites](#prerequisites)
+1. [Deploy Required Azure Services](#deploy-required-azure-services)
+1. [Set Environment Variables](#set-environment-variables)
+   * [Where to find required values for deployed Azure resources]()
+        * [Locate your DocumentDb Connection string]()
+        * [Locate your Storage Account strings]()
+        * [Locate your IoT Hub strings](#locate-your-iot-hub-strings)
 
 ## Prerequisites
 In order to run locally you will need to install these prerequisites.
@@ -64,7 +73,8 @@ among other things. Local setup requires the following environment variables to 
 * `PCS_IOTHUBREACT_HUB_ENDPOINT`
 * `PCS_IOTHUBREACT_HUB_PARTITIONS`
 
-1. Open the `.env` file under azure-iot-pcs-remote-monitoring-{runtime} > scripts > docker > local > `.env`. This is the default environment variables file for [docker-compose](https://docs.docker.com/compose/env-file/).
+1. Open the `.env` file under azure-iot-pcs-remote-monitoring-{runtime} > scripts > docker > local
+> `.env`. This is the default environment variables file for [docker-compose](https://docs.docker.com/compose/env-file/).
 Notice that the required environment variables are listed in this file.
 1. Locate the required strings in the Azure portal. You can refer to the instructions below to
 learn [Where to find required values for deployed Azure resources](#where-to find-required-values-for-deployed-azure-resources)
@@ -86,7 +96,9 @@ learn [Where to find required values for deployed Azure resources](#where-to fin
 
     ![image](https://user-images.githubusercontent.com/3317135/32390521-f8dcd8c6-c08b-11e7-8cf1-a58f9590589d.png)
 
-#### 2. Locate and set your Storage Account strings
+#### 2. Locate your Storage Account strings
+For more information visit
+[Manage your storage access keys](https://docs.microsoft.com/azure/storage/common/storage-create-storage-account#manage-your-storage-account).
 
 1. From the [Azure portal](https://portal.azure.com) navigate to the
 [Storage Account][azure-storage-account] created in [Deploy Required Azure Services](#deploy-required-azure-services)
@@ -95,12 +107,14 @@ learn [Where to find required values for deployed Azure resources](#where-to fin
 
     ![image](https://user-images.githubusercontent.com/3317135/32397819-f3488906-c0a8-11e7-88b8-1b9cc85f1405.png)
 
-1. Locate the value for your endpoint suffix under *Your storage account* > **Properties** >
-**Primary Blob Service Endpoint** > take the value in the URI after the "blob." (eg. `core.windows.net`)
+1. Locate the value for your [endpoint suffix](https://docs.microsoft.com/azure/storage/common/storage-create-storage-account#storage-account-endpoints)
+under *Your storage account* > **Properties** > **Primary Blob Service Endpoint** >
+take the value in the URI after the "blob." (eg. `core.windows.net`)
 
     ![image](https://user-images.githubusercontent.com/3317135/32397468-3279cd76-c0a7-11e7-94d1-e6f3d4e4c237.png) 
 
-#### 3. Locate and set your IoT Hub strings
+#### 3. Locate your IoT Hub strings
+For official documentation on IotHub strings please see [Understand Different Connection Strings in Azure IoT Hub](https://blogs.msdn.microsoft.com/iotdev/2017/05/09/understand-different-connection-strings-in-azure-iot-hub/).
 
 1. From the [Azure portal](https://portal.azure.com) navigate to the
 [IoT Hub][azure-iot-hub] created in [Deploy Required Azure Services](#deploy-required-azure-services).
