@@ -8,6 +8,8 @@
         * [Locate your DocumentDb Connection string]()
         * [Locate your Storage Account strings]()
         * [Locate your IoT Hub strings](#locate-your-iot-hub-strings)
+1. [Run the solution with docker-compose](#run-the-solution-with-docker-compose)
+1. [Local Development Environment Setup](#local-development-environment-setup)
 
 ## Prerequisites
 In order to run locally you will need to install these prerequisites.
