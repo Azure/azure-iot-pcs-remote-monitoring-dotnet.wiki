@@ -1,7 +1,5 @@
 [![Click to open](https://user-images.githubusercontent.com/3317135/31914374-44a4be80-b7ff-11e7-86b2-19845ab65d7a.png)](https://user-images.githubusercontent.com/3317135/31914374-44a4be80-b7ff-11e7-86b2-19845ab65d7a.png)
 
-[Open in draw.io][drawio-url] or use https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/blob/master/docs/architecture.xml with draw.io.
-
 [Public facing services](Public-facing-services)
 ====================================================
 * [Web UI](https://github.com/Azure/azure-iot-pcs-remote-monitoring-webui/wiki)
