@@ -45,7 +45,10 @@ For detailed instructions on how to connect a physical devices, please read the 
 # Managing Deployed Containers
 ## SSH into a VM
 **Prerequisites**
-* To SSH into a VM, need to know your VM sign in information from deployment
+* If you deployed from the CLI you can use your VM sign in information from deployment.  
+* If you created your deployment from www.azureiotsuite.com then you will need to reset the password for your VM.  You can do so by using the Azure portal tooling, looking for Reset password here:
+     * Navigate to the VM in the Azure Portal (portal.azure.com > Resource Groups > Select Resource Group for your PCS > Select Virtual Machine)
+     *  or CLI:  https://docs.microsoft.com/en-us/azure/virtual-machines/linux/classic/reset-access
 * Find your VM's SSH address from the Azure Portal.
     * Navigate to the VM in the Azure Portal (portal.azure.com > Resource Groups > Select Resource Group for your PCS > Select Virtual Machine)
     * You can also select "Connect" from your VM's portal page which will display your ssh command. 
