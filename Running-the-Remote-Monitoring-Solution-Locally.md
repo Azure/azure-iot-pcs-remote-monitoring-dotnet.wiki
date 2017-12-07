@@ -8,6 +8,7 @@
         * [Locate your DocumentDb Connection string](#locate-your-documentdb-connection-string)
         * [Locate your Storage Account strings](#locate-your-storage-account-strings)
         * [Locate your IoT Hub strings](#locate-your-iot-hub-strings)
+1. [Create self signed certificate](#create-self-signed-certificate)
 1. [Run the solution with docker-compose](#run-the-solution-with-docker-compose)
 1. [Local Development Environment Setup](#local-development-environment-setup)
 
@@ -129,6 +130,11 @@ For official documentation on IotHub strings please see [Understand Different Co
 1. Locate the values for your hub name, endpoint, and partitions under *Your IoT Hub* > **Endpoints** > **events**.
 
     ![image](https://user-images.githubusercontent.com/3317135/32390136-7667c53c-c08a-11e7-9717-947670ec696b.png)
+
+## Create self-signed certificate
+1. Generate self signed certificate and key by running the following command from `{path to remote monitoring repo}/azure-iot-pcs-remote-monitoring-{runtime}/scripts/local/app/certs`
+
+`_openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt_`
 
 ## Run the solution with docker-compose
 1. Open a terminal/command-prompt window
