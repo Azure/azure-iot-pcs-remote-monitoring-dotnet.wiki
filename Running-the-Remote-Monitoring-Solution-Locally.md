@@ -8,7 +8,7 @@
         * [Locate your DocumentDb Connection string](#locate-your-documentdb-connection-string)
         * [Locate your Storage Account strings](#locate-your-storage-account-strings)
         * [Locate your IoT Hub strings](#locate-your-iot-hub-strings)
-1. [Create self signed certificate](#create-self-signed-certificate)
+1. [Create self-signed certificate](#create-self-signed-certificate)
 1. [Run the solution with docker-compose](#run-the-solution-with-docker-compose)
 1. [Local Development Environment Setup](#local-development-environment-setup)
 
