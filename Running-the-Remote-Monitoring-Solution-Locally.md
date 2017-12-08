@@ -134,7 +134,7 @@ For official documentation on IotHub strings please see [Understand Different Co
 ## Create self-signed certificate
 1. Generate self signed certificate and key by running the following command from `{path to remote monitoring repo}/azure-iot-pcs-remote-monitoring-{runtime}/scripts/local/app/certs`
 
-`_openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt_`
+`openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt`
 
 ## Run the solution with docker-compose
 1. Open a terminal/command-prompt window
