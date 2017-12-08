@@ -132,6 +132,7 @@ For official documentation on IotHub strings please see [Understand Different Co
     ![image](https://user-images.githubusercontent.com/3317135/32390136-7667c53c-c08a-11e7-9717-947670ec696b.png)
 
 ## Create self-signed certificate
+1. Create subfolders `/app/certs` under `{path to remote monitoring repo}/azure-iot-pcs-remote-monitoring-{runtime}/scripts/local`
 1. Generate self signed certificate and key by running the following command from `{path to remote monitoring repo}/azure-iot-pcs-remote-monitoring-{runtime}/scripts/local/app/certs`
 
 `openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt`
