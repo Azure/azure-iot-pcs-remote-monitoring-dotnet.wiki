@@ -370,8 +370,7 @@ If you would like to change the name of your containers, you will need to modify
 After you have renamed the containter in the pcs-cli, you will need to redeploy with the pcs-cli
 
 ## Upgrade map key to see devices on a dynamic map
-** Prerequisites**
-* You will need a Bing Maps key. You can follow these instructions: [Getting a Bing Maps Key](https://msdn.microsoft.com/library/ff428642.aspx)
+You will need a Bing Maps key. You can follow these instructions: [Getting a Bing Maps Key](https://msdn.microsoft.com/library/ff428642.aspx)
 
 1. Open a command prompt/bash window and [SSH into your VM](#ssh-into-a-vm)
 1. Navigate to the /app folder `cd /app`
