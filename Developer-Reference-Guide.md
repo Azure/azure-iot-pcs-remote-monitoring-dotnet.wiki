@@ -28,6 +28,7 @@ For troubleshooting help to identify and resolve commonly encountered issues, pl
 * [Changing container names](#changing-container-names)
 * [Upgrade map key to see devices on a dynamic map](#upgrade-map-key-to-see-devices-on-a-dynamic-map)
 * [Switch to a static map](#switch-to-a-static-map)
+* [Firmware Update](#firmware-update)
 
 For other customization options, please read the [Customize the solution](https://docs.microsoft.com/en-us/azure/iot-suite/iot-suite-remote-monitoring-customize) tutorial on docs.microsoft.com
 
@@ -387,3 +388,34 @@ You will need a Bing Maps key. You can follow these instructions: [Getting a Bin
 
 ## Switch to a static map
 Follow the instructions for [Upgrade map key to see devices on a dynamic map](#upgrade-map-key-to-see-devices-on-a-dynamic-map) instead changing the environment variable to `PCS_BINGMAP_KEY="static"`
+
+## Firmware Update
+The default solution uses simulated devices to generate data. Since they are simulated, there is no real firmware to update.
+Therefore, firmware update simply updates the version reported to the device twin and marks the job as complete.
+
+In order to implement firmware update for your devices you will need to do some work to ensure your devices
+know which methods to execute when it receives the update method from the Remote Monitoring Solution front end.
+
+For more information on what code you could run on the device see the tutorial (here)[https://docs.microsoft.com/azure/iot-hub/iot-hub-csharp-csharp-firmware-update#trigger-a-remote-firmware-update-on-the-device-using-a-direct-method].
+
+If you are interested in reporting a specific status for that device you could consider adding a "MethodStatus" object to the device twin that
+the device would use to report the current status of your firmware update method. Useful states could include "Pending" | "Downloading" | "Applying" | "Rebooting" | "Complete".
+
+```json
+   "reported": {
+      "Protocol": "MQTT",
+      "SupportedMethods": "Reboot,FirmwareUpdate,EmergencyValveRelease,IncreasePressure",
+      },
+      "MethodStatus": {
+          "FirmwareUpdate": "Downloading",
+      },
+      "Firmware": "1.0",
+      "Type": "Chiller",
+      "Model": "CH101",
+      "Location": "Building 2",
+      "Latitude": 47.640792,
+      "Longitude": -122.126258,
+      "$metadata": {
+
+      ...
+```
