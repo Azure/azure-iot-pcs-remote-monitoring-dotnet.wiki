@@ -77,6 +77,7 @@ among other things. Local setup requires the following environment variables to 
 * `PCS_IOTHUBREACT_HUB_PARTITIONS`
 
 1. Open the `.env` file under azure-iot-pcs-remote-monitoring-{runtime} > scripts > docker > local
+
 Note: Environment variables set on local machine will always override the ones defined in `.env` file. Remove these environment variables from local machine if you are using `.env` file.
 > `.env`. This is the default environment variables file for [docker-compose](https://docs.docker.com/compose/env-file/).
 Notice that the required environment variables are listed in this file.
