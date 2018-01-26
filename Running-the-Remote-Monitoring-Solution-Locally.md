@@ -35,9 +35,10 @@ If you are ready to customize a microservice, please see
 1. Run `pcs login` to login to your azure account.
 1. Run `pcs -s local` to create required azure resources and print out environment variables to console.
 1. Copy the environment variables to `/scripts/local/.env` file.
+
 Note: Environment variables set on local machine will always override the ones defined in .env file. Remove these environment variables from local machine if you are using .env file.
 
-[To manually setup azure services and set environment variables, follow the steps [here](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Manual-steps-to-create-azure-resources-for-local-setup).]
+[To manually setup azure services and set environment variables, follow the steps [here](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Manual-steps-to-create-azure-resources-for-local-setup)]
 
 ## Create self-signed certificate
 1. Create subfolders `/app/certs` under `{path to remote monitoring repo}/azure-iot-pcs-remote-monitoring-{runtime}/scripts/local`
