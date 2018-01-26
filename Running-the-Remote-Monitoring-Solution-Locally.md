@@ -56,7 +56,7 @@ please check your strings from [Set Environment Variables](#set-environment-vari
 1. Use `docker ps -a` to view running containers. If any of the containers have exited, you can use
 `docker logs {container-id} --tail 1000` to view the last 1000 logs.
 
-# Local Development Environment Setup
+# Local Development Setup
 Ready to start modifying and customizing the services? You can use the following list to help set up
 your developer environment. Once you have completed the setup, please see the README for each individual
 microservice for further setup instructions on how to run locally. 
