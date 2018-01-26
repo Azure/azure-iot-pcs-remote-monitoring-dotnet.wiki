@@ -2,7 +2,7 @@
 
 ## Contents
 1. [Prerequisites](#prerequisites)
-1. [Deploy azure services and get environment variables](#deploy-azure-services)
+1. [Deploy azure services and set environment variables](#deploy-azure-services-and-set-environment-variables)
 1. [Create self-signed certificate](#create-self-signed-certificate)
 1. [Run the solution with docker-compose](#run-the-solution-with-docker-compose)
 1. [Local Development Environment Setup](#local-development-environment-setup)
@@ -30,7 +30,7 @@ If you are ready to customize a microservice, please see
 
 1. Install [Docker Compose](https://docs.docker.com/compose/install)
 
-## Deploy azure services and get environment variables
+## Deploy azure services and set environment variables
 1. Open a terminal/command-prompt window
 1. Run `pcs login` to login to your azure account.
 1. Run `pcs -s local` to create required azure resources and print out environment variables to console.
