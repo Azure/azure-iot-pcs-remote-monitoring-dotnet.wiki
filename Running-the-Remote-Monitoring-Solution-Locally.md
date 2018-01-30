@@ -30,6 +30,11 @@ If you are ready to customize a microservice, please see
 1. Install [Docker Compose](https://docs.docker.com/compose/install)
 
 ## Deploy azure services and set environment variables
+The pcs command line can be used automate the manual steps described [here](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Manual-steps-to-create-azure-resources-for-local-setup).  
+In short, it does the following: 
+* sets up the Resource group, IoT Hub, Cosmos Db account and Storage account Azure services required for the solution, and 
+* configures your local environment variables to point to/use those cloud services. Overall you’re making it so your code & containers running locally are pointing to your cloud services.
+
 1. Open a terminal/command-prompt window
 1. Run `pcs login` to login to your azure account.
 1. Run `pcs -s local` to create required azure resources and print out environment variables to console.
@@ -37,17 +42,16 @@ If you are ready to customize a microservice, please see
 
 Note: Environment variables set on local machine will always override the ones defined in .env file. Remove these environment variables from local machine if you are using .env file.
 
-[To manually setup azure services and set environment variables, follow the steps [here](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Manual-steps-to-create-azure-resources-for-local-setup)]
-
 ## Run the solution with docker-compose
 1. Navigate to `{path to remote monitoring repo}/azure-iot-pcs-remote-monitoring-{runtime}/scripts/local`
 for Windows users or `{path to remote monitoring repo}\azure-iot-pcs-remote-monitoring-{runtime}\scripts\local`
 for Mac/linux users.
-1. Build and run solution with `docker-compose up`.
+1. Pull the docker containers for the solution and run them with `docker-compose up`.
 1. You should start to see log data (with no errors) for the running services. If you see errors,
 please check your strings from [Set Environment Variables](#set-environment-variables).
 1. Use `docker ps -a` to view running containers. If any of the containers have exited, you can use
 `docker logs {container-id} --tail 1000` to view the last 1000 logs.
+![image](https://user-images.githubusercontent.com/32693971/35596788-3507e6e0-05d0-11e8-8924-a5c81df8a99f.png)
 
 # Local Development Environment Setup
 Ready to start modifying and customizing the services? You can use the following list to help set up
