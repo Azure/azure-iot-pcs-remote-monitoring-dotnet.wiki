@@ -3,7 +3,6 @@
 ## Contents
 1. [Prerequisites](#prerequisites)
 1. [Deploy azure services and set environment variables](#deploy-azure-services-and-set-environment-variables)
-1. [Create self-signed certificate](#create-self-signed-certificate)
 1. [Run the solution with docker-compose](#run-the-solution-with-docker-compose)
 1. [Local Development Environment Setup](#local-development-environment-setup)
 
@@ -40,12 +39,6 @@ Note: Environment variables set on local machine will always override the ones d
 
 [To manually setup azure services and set environment variables, follow the steps [here](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Manual-steps-to-create-azure-resources-for-local-setup)]
 
-## Create self-signed certificate
-1. Create subfolders `/app/certs` under `{path to remote monitoring repo}/azure-iot-pcs-remote-monitoring-{runtime}/scripts/local`
-1. Generate self signed certificate and key by running the following command from `{path to remote monitoring repo}/azure-iot-pcs-remote-monitoring-{runtime}/scripts/local/app/certs`
-
-`openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt`
-
 ## Run the solution with docker-compose
 1. Navigate to `{path to remote monitoring repo}/azure-iot-pcs-remote-monitoring-{runtime}/scripts/local`
 for Windows users or `{path to remote monitoring repo}\azure-iot-pcs-remote-monitoring-{runtime}\scripts\local`
@@ -56,7 +49,7 @@ please check your strings from [Set Environment Variables](#set-environment-vari
 1. Use `docker ps -a` to view running containers. If any of the containers have exited, you can use
 `docker logs {container-id} --tail 1000` to view the last 1000 logs.
 
-# Local Development Setup
+# Local Development Environment Setup
 Ready to start modifying and customizing the services? You can use the following list to help set up
 your developer environment. Once you have completed the setup, please see the README for each individual
 microservice for further setup instructions on how to run locally. 
