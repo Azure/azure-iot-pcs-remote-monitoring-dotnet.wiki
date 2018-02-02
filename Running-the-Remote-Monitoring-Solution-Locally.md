@@ -53,7 +53,7 @@ please check your strings from [Set Environment Variables](#set-environment-vari
 `docker logs {container-id} --tail 1000` to view the last 1000 logs.
 ![image](https://user-images.githubusercontent.com/32693971/35596788-3507e6e0-05d0-11e8-8924-a5c81df8a99f.png)
 
-# Local Development Environment Setup
+# Local Development Setup
 Ready to start modifying and customizing the services? You can use the following list to help set up
 your developer environment. Once you have completed the setup, please see the README for each individual
 microservice for further setup instructions on how to run locally. 
