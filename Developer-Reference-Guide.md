@@ -69,13 +69,7 @@ In order to test HTTP requests from tools like [Postman](https://www.getpostman.
    * You can also find the VM connection information in the Azure Portal at\
      *portal.azure.com > Resource Groups > Select 
      Resource Group for your PCS > Select Virtual Machine > Connect*
-
-1. run `sudo nano /app/webui-config.js` to edit the webui config file
-1. change `authEnabled: true,` to `authEnabled: false,`
-1. press CTRL+X, then press Y to save and exit from the editor
-1. run `sudo nano /app/start.sh` to edit the startup script and add `export PCS_AUTH_REQUIRED="false"` just after the first line.
-1. press CTRL+X, then press Y to save and exit from the editor
-1. restart the service by running `sudo ./app/start.sh`
+1. Restart the service by running `sudo /app/start.sh --unsafe`. If you want to restart again in safe mode, run `sudo /app/start.sh`
 
 ## Common Docker Commands
 From the VM you can accomplish many common tasks with the following commands. For more information see the [Docker command line documentation](https://docs.docker.com/engine/reference/commandline/docker/)
@@ -334,7 +328,7 @@ If you would like to push your changes without creating a Docker Hub account you
 - install [Docker](https://www.docker.com/community-edition/)
 
 ## Running the PCS Web UI against deployed services
-If you have your pcs up and running and would like to customize the UI, you can start implementing against deployed services by updating the endpoint listed in the [.env](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/.env) file.
+If you have your pcs up and running and would like to customize the UI, you can start implementing against deployed services by updating the endpoint listed in the [.env](https://github.com/Azure/pcs-remote-monitoring-webui/blob/master/.env) file. You will also need to [disable authentication](#disable-authentication).
 
 ```
 REACT_APP_BASE_SERVICE_URL={your-endpoint-url-from-pcs-cli}
