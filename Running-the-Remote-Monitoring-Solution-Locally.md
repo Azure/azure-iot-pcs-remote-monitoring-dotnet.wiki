@@ -85,7 +85,7 @@ microservice for further setup instructions on how to run locally.
 *.NET dev:*
 * Install [IntelliJ Rider](https://www.jetbrains.com/rider) or 
 * Install [Visual Studio for Mac](https://www.visualstudio.com/vs/visual-studio-mac/)
-* Install [.NET Core 1.1.2](https://www.microsoft.com/net/download/core)
+* Install [.NET Core 2.x](https://www.microsoft.com/net/download/core)
 
 *Also helpful:*
 * Install [VS Code](http://code.visualstudio.com/docs/?dv=osx)
