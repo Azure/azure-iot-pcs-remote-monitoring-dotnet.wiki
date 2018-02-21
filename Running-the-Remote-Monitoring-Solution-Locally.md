@@ -103,7 +103,7 @@ microservice for further setup instructions on how to run locally.
 *.NET dev:*
 * Install any edition of [Visual Studio 2017](https://www.visualstudio.com/downloads)
 * Install [.NET Core Tools for Visual Studio 2017](https://www.microsoft.com/net/core#windowsvs2017)
-* Install [.NET Core 1.x](https://www.microsoft.com/net/download/core)
+* Install [.NET Core 2.x](https://www.microsoft.com/net/download/core)
 
 *Java dev:*
 * Install the latest [Java SDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
