@@ -70,7 +70,7 @@ microservice for further setup instructions on how to run locally.
 * .git GUIs
   * [GitHub App](https://desktop.github.com)
   * Simple GUI (optional): [GitX](http://rowanj.github.io/gitx) (Mac only)
-  * Advanced GUI (optional): [Tower](https://github.com/integrations/tower)
+  * Advanced GUI (optional): [Tower](https://www.git-tower.com/windows/)
   * Advanced GUI (optional): [GitKraken](https://www.gitkraken.com)
 
 ## MacOS Setup
