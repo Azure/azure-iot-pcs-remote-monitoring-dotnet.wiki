@@ -365,14 +365,14 @@ If you would like to change the name of your containers, you will need to modify
 After you have renamed the containter in the pcs-cli, you will need to redeploy with the pcs-cli
 
 ## Upgrade map key to see devices on a dynamic map
-You will need a Bing Maps key. You can follow these instructions: [Getting a Bing Maps Key](https://msdn.microsoft.com/library/ff428642.aspx)
+You will need a Azure Maps key. You can follow these instructions: [Getting a Azure Maps Key](https://docs.microsoft.com/en-us/azure/location-based-services/how-to-manage-account-keys)
 
 1. Open a command prompt/bash window and [SSH into your VM](#ssh-into-a-vm)
 1. Navigate to the /app folder `cd /app`
 1. Edit the `env-vars` file with `sudo nano env-vars`
 1. Edit the following line:
     ```
-    export PCS_BINGMAP_KEY="<your key here>"
+    export PCS_AZUREMAPSKEY_KEY="<your key here>"
     ```
 1. Press _control+x_ _enter_.
 1. Restart the service with the `start.sh` script.
@@ -381,7 +381,7 @@ You will need a Bing Maps key. You can follow these instructions: [Getting a Bin
     ```
 
 ## Switch to a static map
-Follow the instructions for [Upgrade map key to see devices on a dynamic map](#upgrade-map-key-to-see-devices-on-a-dynamic-map) instead changing the environment variable to `PCS_BINGMAP_KEY="static"`
+Follow the instructions for [Upgrade map key to see devices on a dynamic map](#upgrade-map-key-to-see-devices-on-a-dynamic-map) instead changing the environment variable to `PCS_AZUREMAPSKEY_KEY="static"`
 
 ## Firmware Update
 The default solution uses simulated devices to generate data. Since they are simulated, there is no real firmware to update.
