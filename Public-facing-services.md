@@ -32,13 +32,3 @@ Telemetry, Rules and Alerts are managed through the RESTful endpoint provided by
 
 The User Interface Configuration microservice provides a RESTful endpoint that **allows the User Interface to be customized**, for instance creating **Groups** (which are based on IoT Hub Queries), setting the PCS **name and description**, and to upload a **Logo** to customize the aspect of the solution.
 
-## [UX Analytics](https://github.com/Azure/azure-iot-pcs-team/wiki/%5BServices%5D-UX-Analytics)
-Specifications to be defined.
-
-This microservice is used to gather metrics from the user interface, for instance click-stream, errors and response time. 
-It's also used to collect business KPIs, such as which Azure and IoT Hub features are used and interesting to the user.
-
-
-
-
-
