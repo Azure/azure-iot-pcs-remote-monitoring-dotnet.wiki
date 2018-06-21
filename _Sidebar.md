@@ -2,7 +2,6 @@
   * [Public facing services](Public-facing-services)
   * [Internal services](Internal-services)
   * [Infrastructure](Infrastructure)
-  * [Data model](Data-Model)
 * [Web services API guidelines](API-guidelines)
 * [API use cases](API-use-cases)
 * [Developer Reference Guide](Developer-Reference-Guide)
