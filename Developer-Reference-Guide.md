@@ -338,21 +338,10 @@ More info in the [README.MD for the pcs-remote-monitoring-webui](https://github.
 
 ## Running all PCS microservices locally
 ### Running services with Docker
-Please see the detailed instructions for local setup at [Running the Remote Monitoring Solution Locally](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Running-the-Remote-Monitoring-Solution-Locally#prerequisites)
+Please follow the detailed instructions for how to [run all microservices locally inside a Docker container](https://docs.microsoft.com/azure/iot-accelerators/iot-accelerators-remote-monitoring-deploy-local-docker)
 
-### Running services locally
-1. Follow the [Local Development Environment Setup Guide](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet/wiki/Running-the-Remote-Monitoring-Solution-Locally#local-development-environment-setup)
-
-1. For the repos you are interested in running in an IDE locally, follow the README setup instructions for each microservice. Typically this requires the following:
-  * put any required resource information in the enviornment variables setup script located in each repo in `{repo}/scripts/env-vars-setup`
-    * this may require you to know information like your DocumentDB connection string. See each repo's individual README.md for more info. 
-  * service dependencies:
-    * if you don't want to have to spin up a local instance of a service and you have a running deployment, you can swap out `{service}_WEBSERVICE_URL` with the DNS endpoint for the running service
-  * run the env-vars-setup script for your environment: `./env-vars-setup` or `env-vars-setup` for Windows
-  * run the service 
-    * Locally - use the instructions for your IDE in the README.md for your repo
-    * With Docker 
-
+### Running services locally with Visual Studio
+Please follow the detailed instructions for how to [run all microservices locally via Visual Studio](https://docs.microsoft.com/azure/iot-accelerators/iot-accelerators-remote-monitoring-deploy-local)
 
 # Customization
 ## Changing container names
